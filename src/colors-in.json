@@ -1,0 +1,237 @@
+{
+ "tokens": {
+  "lamp-950": [
+   0.15,
+   0.006,
+   60,
+   "ground, dark"
+  ],
+  "lamp-900": [
+   0.185,
+   0.007,
+   60,
+   "surface, dark"
+  ],
+  "lamp-850": [
+   0.225,
+   0.008,
+   60,
+   "raised, dark"
+  ],
+  "smoke-700": [
+   0.33,
+   0.009,
+   65,
+   "rules on dark"
+  ],
+  "smoke-600": [
+   0.45,
+   0.01,
+   65,
+   "muted text on light"
+  ],
+  "smoke-500": [
+   0.6,
+   0.01,
+   70,
+   "faint labels on dark"
+  ],
+  "smoke-400": [
+   0.7,
+   0.01,
+   70,
+   "muted text on dark"
+  ],
+  "smoke-300": [
+   0.82,
+   0.01,
+   75,
+   "rules on light"
+  ],
+  "bone-200": [
+   0.9,
+   0.012,
+   80,
+   "raised, light"
+  ],
+  "bone-100": [
+   0.955,
+   0.012,
+   80,
+   "ink on dark, ground on light"
+  ],
+  "bone-50": [
+   0.982,
+   0.008,
+   80,
+   "surface, light"
+  ],
+  "cinnabar-400": [
+   0.7,
+   0.175,
+   35,
+   "accent text on dark, focus"
+  ],
+  "cinnabar-500": [
+   0.64,
+   0.205,
+   33,
+   "the one accent"
+  ],
+  "cinnabar-600": [
+   0.56,
+   0.19,
+   32,
+   "accent on light"
+  ]
+ },
+ "roles": {
+  "dark": {
+   "background": "lamp-950",
+   "foreground": "bone-100",
+   "card": "lamp-900",
+   "card-foreground": "bone-100",
+   "popover": "lamp-850",
+   "popover-foreground": "bone-100",
+   "primary": "cinnabar-500",
+   "primary-foreground": "lamp-950",
+   "secondary": "lamp-850",
+   "secondary-foreground": "bone-100",
+   "muted": "lamp-900",
+   "muted-foreground": "smoke-400",
+   "accent": "lamp-850",
+   "accent-foreground": "bone-100",
+   "destructive": "cinnabar-400",
+   "border": "smoke-700",
+   "input": "smoke-700",
+   "ring": "cinnabar-400"
+  },
+  "light": {
+   "background": "bone-100",
+   "foreground": "lamp-950",
+   "card": "bone-50",
+   "card-foreground": "lamp-950",
+   "popover": "bone-50",
+   "popover-foreground": "lamp-950",
+   "primary": "cinnabar-600",
+   "primary-foreground": "bone-50",
+   "secondary": "bone-200",
+   "secondary-foreground": "lamp-950",
+   "muted": "bone-200",
+   "muted-foreground": "smoke-600",
+   "accent": "bone-200",
+   "accent-foreground": "lamp-950",
+   "destructive": "cinnabar-600",
+   "border": "smoke-300",
+   "input": "smoke-300",
+   "ring": "cinnabar-600"
+  }
+ },
+ "default": "dark",
+ "pairs": [
+  [
+   "bone-100",
+   "lamp-950",
+   "foreground on background, dark"
+  ],
+  [
+   "bone-100",
+   "lamp-900",
+   "card-foreground on card, dark"
+  ],
+  [
+   "bone-100",
+   "lamp-850",
+   "popover-foreground on popover, dark"
+  ],
+  [
+   "lamp-950",
+   "cinnabar-500",
+   "primary-foreground on primary, dark"
+  ],
+  [
+   "bone-100",
+   "lamp-850",
+   "secondary-foreground on secondary, dark"
+  ],
+  [
+   "smoke-400",
+   "lamp-950",
+   "muted-foreground on background, dark"
+  ],
+  [
+   "bone-100",
+   "lamp-850",
+   "accent-foreground on accent, dark"
+  ],
+  [
+   "cinnabar-400",
+   "lamp-950",
+   "focus ring, dark",
+   "ui"
+  ],
+  [
+   "smoke-700",
+   "lamp-950",
+   "rules, dark",
+   "decorative"
+  ],
+  [
+   "lamp-950",
+   "bone-100",
+   "foreground on background, light"
+  ],
+  [
+   "lamp-950",
+   "bone-50",
+   "card-foreground on card, light"
+  ],
+  [
+   "lamp-950",
+   "bone-50",
+   "popover-foreground on popover, light"
+  ],
+  [
+   "bone-50",
+   "cinnabar-600",
+   "primary-foreground on primary, light"
+  ],
+  [
+   "lamp-950",
+   "bone-200",
+   "secondary-foreground on secondary, light"
+  ],
+  [
+   "smoke-600",
+   "bone-100",
+   "muted-foreground on background, light"
+  ],
+  [
+   "lamp-950",
+   "bone-200",
+   "accent-foreground on accent, light"
+  ],
+  [
+   "cinnabar-600",
+   "bone-100",
+   "focus ring, light",
+   "ui"
+  ],
+  [
+   "smoke-300",
+   "bone-100",
+   "rules, light",
+   "decorative"
+  ],
+  [
+   "smoke-500",
+   "lamp-950",
+   "faint labels, dark"
+  ],
+  [
+   "cinnabar-400",
+   "lamp-950",
+   "red words, dark"
+  ]
+ ]
+}

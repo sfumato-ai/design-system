@@ -1,0 +1,392 @@
+---
+title: Sfumato · design system
+description: "Smoke & Signal, locked 18 Nov 2026: the pictures are smoke, the system is signal."
+order: oldest-first
+---
+
+<Section id="overview" title="Sfumato · design system" badges={["locked 18 Nov 2026"]} open>
+**The pictures are smoke, the system is signal.** Everything the operator sells (the model, her sets) is drawn soft, out of dots in the brand's pigments; everything the operator works with (status, counts, queues) is mono, one pixel, exact.
+
+| | Decision |
+|---|---|
+| Direction | **Smoke & Signal**: soft pictures, hard signal. Dark by default |
+| Logo | **Ramp** `░▒▓█` mark + Martian Mono wordmark, always one colour |
+| Type | Martian Mono (voice: display, labels, every number) + Host Grotesk (reading) |
+| Colour | lamp black, smoke greys, bone; one accent, cinnabar |
+| Pictures | **pixel · sfumato colour**: Bayer dots in the brand pigments, never a raw picture |
+| Hero | the four Leonardo women: La Belle Ferronnière, Lady with an Ermine, Mona Lisa, Ginevra de' Benci |
+| Code | `tokens.css` (tokens + pigments) · `site/treat.js` (the picture treatment) · `branding.md` (the rules) |
+
+**Rules of the system**
+1. Pictures are smoke: always drawn by `treat.js` (pixel · sfumato colour), never raw, never AI-generated people.
+2. Everything the operator reads is signal: Martian Mono for the voice, labels and every number; Host Grotesk for reading.
+3. One accent, cinnabar, for what is live or the one action; never decoration.
+4. Lamp black is the ground; bone is the ink; borders, not shadows.
+5. Pictures arrive through the resolve: ramp cells → dots → the settled picture, in 120 ms signal steps; static under reduced motion.
+6. The logo is one colour and is never treated.
+7. Every number and price on a public page is labelled a placeholder until it is real.
+
+<Gallery title="The system at a glance">
+  <Media id="ov-hero" src="site/shots/landing-hero-1440.png" title="landing · 1440" caption="the hero: one model, four sets rotating, each resolving out of the ramp into the pixel treatment" />
+  <Media id="ov-diffusion" src="system/diffusion-all.mp4" title="the four, resolving" caption="the four Leonardo women rendered the way a sampler would: pigment noise, structure, the settled picture" />
+  <Media id="ov-imagery" src="system/imagery-treated.png" title="the pictures" caption="the four Leonardo women in pixel · sfumato colour: umber, sienna, ochre, bone; cinnabar and lapis only where the painting has them" />
+  <Media id="ov-context" src="logo/context-v1@2x.png" title="the logo in use" caption="nav, browser tab, app icon, avatar, favicon 1:1" />
+  <Media id="ov-workspace" src="site/shots/workspace-1440@2x.png" title="the product" caption="a model's set: picked, cut with a reason, rendering as noise, queued as dither" />
+</Gallery>
+</Section>
+
+
+<Section id="strategy" title="Strategy" badges={["why it looks like this"]} open>
+
+### What the market looks like (read 17 Nov 2026)
+
+| Who | How they position | How they look and sound |
+|---|---|---|
+| [Sozee](https://sozee.ai) | "AI Content Studio for Creators": 3 photos lock a character, sets up to 4K, scheduler for 5 platforms, Agency plan with seats | Promotional, short declarative lines; credits and "first set free" |
+| [The Influencer AI](https://theinfluencer.ai) | "Create your own AI influencer": one persona, same face, 32 photos per prompt, $19 to $199 a month | Image-led wall of glossy selfies, jabs at "AI slop", stats everywhere |
+| [Higgsfield](https://higgsfield.ai) | "AI-native creative suite": 35+ models, cinematic controls, Soul ID for characters | Hype and countdown banners, film-festival showreel, Black Friday energy |
+| [Fanvue](https://www.fanvue.com) | "The No1 AI monetisation platform for creators": openly welcomes AI creators, has its own avatar builder | Dark with neon and glow, phone-with-earnings screenshots, "the sky's your limit" |
+| DIY stack | ComfyUI + LoRA training, taught by [Skool and Gumroad courses](https://www.desirely.co/en/ofm-courses) at $47 to $1,000 | Thumbnails with Lambos, "6 figures", red arrows |
+| Agency tooling | CRMs like [CreatorHero](https://www.creatorhero.com/blog/scale-onlyfans-management-agency-2025) for chatters and payouts; agency sites on Carrd | Black and gold, "luxury management", flames and peaches |
+
+**The gap.** The category looks like spam: glossy faces, neon, sparkles, countdowns. Every tool talks to someone *starting*
+an AI influencer ("create your own"); nobody talks to the operator who already runs ten of them and needs set number 400
+to look like set number 1. The DIY people have the quality and none of the speed; the SaaS tools have the speed and the
+"AI look". No brand in the space is quiet, exact and tasteful, the way the tools that serious operators already trust
+(Linear, Vercel, Figma) are.
+
+### Who it is for
+
+**Marco, 31, agency owner (the buyer).** Runs 12 AI models on OnlyFans, Fanvue and Instagram with 6 VAs and a chatting
+team. Needs volume per model per week, one place to see the whole roster, and output his VAs can run without him.
+Fears the face drifting and fans noticing, a model getting flagged, and a tool that leaks or dies with his pipeline in it.
+
+**Lea, 24, solo operator (the volume).** Two AI models, learned ComfyUI from a Skool course, works nights, posts from her
+phone. Needs a consistent set without a 3090 and node spaghetti, and a price per set she can plan on. Fears rerolling
+until 3 a.m., plastic skin and six fingers, and paying for credits that produce nothing she can post.
+
+**Sam, 28, creative lead at a larger agency (the taste).** Owns how each model *looks*: the grade, the light, the
+framing, the grid. Needs a look per model that holds across sets, fast picking, exports per platform. Fears the generic
+AI look and a feed that looks like everyone else's.
+
+### Positioning
+
+> **For the operators who run AI talent, Sfumato renders the same model, set after set, at the speed of the feed.**
+
+Not "create your AI influencer". The model already exists; Sfumato is where she gets *shot*, every week, without drifting.
+
+### Personality
+
+**Fluent · exact · nocturnal · discreet.** Fluent in the feed (speaks grid, story, drop, set), exact like a terminal
+(numbers, not adjectives), nocturnal (built for the people who work when the feed is busiest), discreet (never says what
+the content is for; it does not need to).
+
+### The vibe: Smoke & Signal
+
+Leonardo's sfumato is a soft transition with no hard edges; a diffusion model does the same thing, a picture resolving out
+of noise; and a terminal has always faked soft gradients with hard characters, ` .:-=+*#%@`. That ramp is the brand.
+**Smoke** is everything the operator sells: soft light, grain, warm shadow, no hard edges. **Signal** is everything the
+operator works with: mono type, one-pixel rules, status lines, one red dot that means *live* or *new*, the same dot every
+feed already uses. The brand lives in the contrast between the two, and never mixes them up.
+
+### What the brand is NOT
+
+- **Not the adult-industry look.** No lips, peaches, flames, neon pink, "spicy", or bodies used as decoration. The work
+  is shown the way a fashion house shows a lookbook.
+- **Not AI-sparkle.** No purple gradients, ✨, glowing brains or "magic".
+- **Not the agency cliché.** No black and gold, no Lambos, no "6 figures".
+- **Not a Renaissance pastiche.** Leonardo is the idea, not the costume: no gilt frames, no Latin, no Mona Lisa jokes.
+- **Not loud.** No countdowns, no stats wall, no exclamation marks.
+
+</Section>
+
+
+<Section id="logo" title="Logo" badges={["Ramp", "locked"]} open>
+
+**The logo: Ramp.** `░▒▓█`, the four block characters every terminal uses to fake a gradient, drawn on a 16 × 16
+grid with a 4 × 4 Bayer dither, so the 25 / 50 / 75 / 100 % steps are the exact patterns the characters have. It is
+the brand idea as a glyph: a soft transition made of hard pixels, smoke on the left resolving into signal on the right,
+a picture arriving out of noise. The wordmark is `sfumato` in Martian Mono 500 at 87.5 % width, tracked −2 %, outlined
+to paths; the mark is exactly as tall as the *f*, so the lockup sits on one line like typed text.
+
+<Gallery title="In context">
+  <Media id="logo-context" src="logo/context-v1@2x.png" title="nav, tab, app icon, avatar" caption="nav dark and light, Chrome tab dark and light, app icon, round avatar, favicon at 16 / 32 / 48 px 1:1, lockup at 64 px" />
+  <Media id="logo-construction" src="logo/construction.png" title="construction" caption="16 × 16 grid, Bayer phase shifted so every column stands on row 15 (the baseline); lockup: mark = ascender height, gap 0.42 × mark" />
+  <Media id="logo-sizetest" src="img/sizetest.png" title="size test" caption="mark, lockup and favicon at 16 to 128 px on dark and light, then 16 and 32 px magnified: the four columns stay four columns" />
+  <Media id="logo-motion" src="system/logo-resolve.mp4" title="the logo, resolving" caption="noise settles into the ramp like a sampler, then the word types in" />
+</Gallery>
+
+**Refinement after the first context pass:** the 4 × 4 Bayer map is shifted one cell, so every column of the mark ends
+on the bottom row. Before, the `░` column stopped one pixel short and the lockup looked like it was hovering; now the
+mark stands on the wordmark's baseline and the ragged dither edge is at the top and left, where smoke would leave.
+
+**Usage.** The lockup is one colour: bone on lamp, lamp on bone; never the `█` column in cinnabar (a two-colour mark stops working in print and at 16 px). Use `sfumato-mark.svg` (`currentColor`) on the web, the lockup at 24 px tall or more, the mark alone below that. Clear space: one column of the mark on every side. Never stretch, recolour, outline, add a glow, or set the word in another font.
+</Section>
+
+<Section id="system" title="System" badges={["tokens.css", "treat.js", "WCAG computed"]} open>
+The whole system is two rules applied everywhere. **Smoke** (the model, her pictures): soft light, grain, warm shadow,
+no hard edges, no UI on top but one mono tag. **Signal** (everything the operator reads): Martian Mono, one-pixel rules,
+numbers instead of adjectives, the ramp `░▒▓█` for anything that is in progress, and cinnabar only for what is live
+right now. Files: `tokens.css` and `branding.md` in this folder.
+
+### Colour
+
+Four families, all warm: **lamp** (the room the feed is watched in), **smoke** (warm greys, hue 60 to 75), **bone**
+(paper), **cinnabar** (vermilion: Leonardo's red pigment, and the colour of every notification dot). Dark is the default
+theme; light is bone paper with lamp ink. Usage is roughly 58 % lamp, 25 % smoke, 12 % bone, 3 % cinnabar.
+
+<div style={{display: "flex", flexWrap: "wrap", gap: 10, margin: "16px 0 8px"}}>
+  <div style={{width: 104, flex: "none"}}><div style={{height: 72, background: "#0d0b09", borderRadius: 6, border: "1px solid rgba(128,128,128,.25)"}} /><div style={{fontFamily: "ui-monospace, monospace", fontSize: 11, marginTop: 6, lineHeight: 1.4}}>lamp-950<br />#0d0b09<br /><span style={{opacity: .6}}>bg</span></div></div>
+  <div style={{width: 104, flex: "none"}}><div style={{height: 72, background: "#151210", borderRadius: 6, border: "1px solid rgba(128,128,128,.25)"}} /><div style={{fontFamily: "ui-monospace, monospace", fontSize: 11, marginTop: 6, lineHeight: 1.4}}>lamp-900<br />#151210<br /><span style={{opacity: .6}}>surface</span></div></div>
+  <div style={{width: 104, flex: "none"}}><div style={{height: 72, background: "#1f1b18", borderRadius: 6, border: "1px solid rgba(128,128,128,.25)"}} /><div style={{fontFamily: "ui-monospace, monospace", fontSize: 11, marginTop: 6, lineHeight: 1.4}}>lamp-850<br />#1f1b18<br /><span style={{opacity: .6}}>raised</span></div></div>
+  <div style={{width: 104, flex: "none"}}><div style={{height: 72, background: "#393431", borderRadius: 6, border: "1px solid rgba(128,128,128,.25)"}} /><div style={{fontFamily: "ui-monospace, monospace", fontSize: 11, marginTop: 6, lineHeight: 1.4}}>smoke-700<br />#393431<br /><span style={{opacity: .6}}>line</span></div></div>
+  <div style={{width: 104, flex: "none"}}><div style={{height: 72, background: "#595450", borderRadius: 6, border: "1px solid rgba(128,128,128,.25)"}} /><div style={{fontFamily: "ui-monospace, monospace", fontSize: 11, marginTop: 6, lineHeight: 1.4}}>smoke-600<br />#595450<br /><span style={{opacity: .6}}>line-strong</span></div></div>
+  <div style={{width: 104, flex: "none"}}><div style={{height: 72, background: "#847f7a", borderRadius: 6, border: "1px solid rgba(128,128,128,.25)"}} /><div style={{fontFamily: "ui-monospace, monospace", fontSize: 11, marginTop: 6, lineHeight: 1.4}}>smoke-500<br />#847f7a<br /><span style={{opacity: .6}}>text-faint</span></div></div>
+  <div style={{width: 104, flex: "none"}}><div style={{height: 72, background: "#a39d98", borderRadius: 6, border: "1px solid rgba(128,128,128,.25)"}} /><div style={{fontFamily: "ui-monospace, monospace", fontSize: 11, marginTop: 6, lineHeight: 1.4}}>smoke-400<br />#a39d98<br /><span style={{opacity: .6}}>text-muted</span></div></div>
+  <div style={{width: 104, flex: "none"}}><div style={{height: 72, background: "#c8c3bd", borderRadius: 6, border: "1px solid rgba(128,128,128,.25)"}} /><div style={{fontFamily: "ui-monospace, monospace", fontSize: 11, marginTop: 6, lineHeight: 1.4}}>smoke-300<br />#c8c3bd<br /><span style={{opacity: .6}}>·</span></div></div>
+  <div style={{width: 104, flex: "none"}}><div style={{height: 72, background: "#e2ddd5", borderRadius: 6, border: "1px solid rgba(128,128,128,.25)"}} /><div style={{fontFamily: "ui-monospace, monospace", fontSize: 11, marginTop: 6, lineHeight: 1.4}}>bone-200<br />#e2ddd5<br /><span style={{opacity: .6}}>line (light)</span></div></div>
+  <div style={{width: 104, flex: "none"}}><div style={{height: 72, background: "#f4efe7", borderRadius: 6, border: "1px solid rgba(128,128,128,.25)"}} /><div style={{fontFamily: "ui-monospace, monospace", fontSize: 11, marginTop: 6, lineHeight: 1.4}}>bone-100<br />#f4efe7<br /><span style={{opacity: .6}}>text</span></div></div>
+  <div style={{width: 104, flex: "none"}}><div style={{height: 72, background: "#fcf9f3", borderRadius: 6, border: "1px solid rgba(128,128,128,.25)"}} /><div style={{fontFamily: "ui-monospace, monospace", fontSize: 11, marginTop: 6, lineHeight: 1.4}}>bone-50<br />#fcf9f3<br /><span style={{opacity: .6}}>bg (light)</span></div></div>
+  <div style={{width: 104, flex: "none"}}><div style={{height: 72, background: "#f76f4d", borderRadius: 6, border: "1px solid rgba(128,128,128,.25)"}} /><div style={{fontFamily: "ui-monospace, monospace", fontSize: 11, marginTop: 6, lineHeight: 1.4}}>cinnabar-400<br />#f76f4d<br /><span style={{opacity: .6}}>accent-text</span></div></div>
+  <div style={{width: 104, flex: "none"}}><div style={{height: 72, background: "#ee4b2b", borderRadius: 6, border: "1px solid rgba(128,128,128,.25)"}} /><div style={{fontFamily: "ui-monospace, monospace", fontSize: 11, marginTop: 6, lineHeight: 1.4}}>cinnabar-500<br />#ee4b2b<br /><span style={{opacity: .6}}>accent</span></div></div>
+  <div style={{width: 104, flex: "none"}}><div style={{height: 72, background: "#cc361e", borderRadius: 6, border: "1px solid rgba(128,128,128,.25)"}} /><div style={{fontFamily: "ui-monospace, monospace", fontSize: 11, marginTop: 6, lineHeight: 1.4}}>cinnabar-600<br />#cc361e<br /><span style={{opacity: .6}}>accent-text (light)</span></div></div>
+</div>
+
+| token | OKLCH | hex |
+|---|---|---|
+| `lamp-950` | `oklch(0.150 0.006 60)` | `#0d0b09` |
+| `lamp-900` | `oklch(0.185 0.007 60)` | `#151210` |
+| `lamp-850` | `oklch(0.225 0.008 60)` | `#1f1b18` |
+| `smoke-700` | `oklch(0.330 0.009 65)` | `#393431` |
+| `smoke-600` | `oklch(0.450 0.010 65)` | `#595450` |
+| `smoke-500` | `oklch(0.600 0.010 70)` | `#847f7a` |
+| `smoke-400` | `oklch(0.700 0.010 70)` | `#a39d98` |
+| `smoke-300` | `oklch(0.820 0.010 75)` | `#c8c3bd` |
+| `bone-200` | `oklch(0.900 0.012 80)` | `#e2ddd5` |
+| `bone-100` | `oklch(0.955 0.012 80)` | `#f4efe7` |
+| `bone-50` | `oklch(0.982 0.008 80)` | `#fcf9f3` |
+| `faint-light` | `oklch(0.540 0.010 70)` | `#736e69` |
+| `cinnabar-400` | `oklch(0.700 0.175 35)` | `#f76f4d` |
+| `cinnabar-500` | `oklch(0.640 0.205 33)` | `#ee4b2b` |
+| `cinnabar-600` | `oklch(0.560 0.190 32)` | `#cc361e` |
+
+**Contrast, computed (WCAG 2.x relative luminance)** in `src/contrast.py`. `smoke-500` was nudged from L 0.58 to 0.60 so
+faint labels pass AA on surfaces too, not only on the page background.
+
+| theme | role | pair | ratio | grade |
+|---|---|---|---|---|
+| dark | text | `bone-100` on `lamp-950` | 17.16:1 | AAA |
+| dark | text-muted | `smoke-400` on `lamp-950` | 7.33:1 | AAA |
+| dark | text-faint | `smoke-500` on `lamp-950` | 4.96:1 | AA |
+| dark | text-faint on surface | `smoke-500` on `lamp-900` | 4.71:1 | AA |
+| dark | accent-text | `cinnabar-400` on `lamp-950` | 6.86:1 | AA |
+| dark | accent dot / text | `cinnabar-500` on `lamp-950` | 5.31:1 | AA |
+| dark | accent-ink on accent (button) | `lamp-950` on `cinnabar-500` | 5.31:1 | AA |
+| dark | line (decorative) | `smoke-700` on `lamp-950` | 1.60:1 | decorative |
+| light | text | `lamp-950` on `bone-50` | 18.69:1 | AAA |
+| light | text-muted | `smoke-600` on `bone-50` | 7.11:1 | AAA |
+| light | text-faint | `faint-light` on `bone-50` | 4.80:1 | AA |
+| light | accent-text | `cinnabar-600` on `bone-50` | 4.86:1 | AA |
+| light | accent-ink on accent (button) | `lamp-950` on `cinnabar-500` | 5.31:1 | AA |
+| light | bone on lamp (inverted button) | `bone-100` on `lamp-950` | 17.16:1 | AAA |
+
+Rules: red text is `accent-text`, never `accent`, on light. The primary button is **lamp text on cinnabar** (5.3:1), not
+white on cinnabar (3.5:1, fails). Lines are decorative, so 1.6:1 is fine; any line that carries meaning (a selected
+tile) uses `text`.
+### Type, space, radii, parts
+
+<Gallery title="System sheets">
+  <Media id="sys-type" src="system/type-scale.png" title="type scale" caption="Martian Mono 500 at 87.5 % width for display (96 / 64 / 40 / 28), labels (11, caps, +12 %) and data (13); Host Grotesk for h3 and body (20 / 18 / 15)" badges={["★"]} />
+  <Media id="sys-parts" src="system/parts.png" title="spacing, radii, buttons, ramp bar, frame states, glyph icons" caption="4 px base; radii 2 (prints) / 6 (controls) / 10 (cards); one red button per screen; the ramp bar; frames shown as the sampler sees them; icons are mono glyphs" />
+</Gallery>
+
+### Pictures
+
+**Every picture the brand shows is drawn, never shown raw.** It is cut into cells; each cell is a 4 × 4 Bayer dot pattern whose density is the brightness and whose colour is the nearest pigment, on lamp black. Warm pale cells (skin) go to ochre so faces keep their features; bone is for neutral highlights. Code: `site/treat.js` (any `img` under `assets/` or marked `data-treat`), pigments in `tokens.css`; diffusion videos from `make/diffusion.py` (same rules, frame by frame).
+
+| pigment | hex | where |
+|---|---|---|
+| umber | `#603e26` | shadows, hair, dark grounds |
+| sienna | `#a8562e` | mid tones, warm fabric |
+| ochre | `#d6a052` | skin, lit grounds |
+| bone | `#f4efe7` | neutral highlights only |
+| cinnabar | `#ee4b2b` | only where the painting is red |
+| lapis | `#3e5ca0` | only where the painting is blue |
+
+Cell size: 4 px for the hero and full-bleed pictures, 3 px for grid tiles, 2 px for avatars. Sources: public-domain paintings from Leonardo and his circle, credited in `site/assets/CREDITS.md`; never AI-generated people. Framing 4:5, eyes on the top third, SFW editorial. Don't: a raw picture, mixed treatments on one surface, the treatment on UI, type or the logo.
+
+<Gallery title="The resolve as diffusion · 28 steps, pigment noise to the settled picture">
+  <Media id="sys-diff-belle" src="system/diffusion-belle.mp4" title="La Belle Ferronnière" caption="noise in every pigment; the coarse shape condenses first (blur shrinks as the signal grows), then the dots settle" />
+  <Media id="sys-diff-ermine" src="system/diffusion-ermine.mp4" title="Lady with an Ermine" caption="lapis survives where the painting is blue: the sleeve" />
+  <Media id="sys-diff-mona" src="system/diffusion-mona-lisa.mp4" title="Mona Lisa" caption="the landscape resolves in ochre and umber before the face does" />
+  <Media id="sys-diff-ginevra" src="system/diffusion-ginevra.mp4" title="Ginevra de' Benci" caption="the juniper resolves to umber; the pale face stays ochre, never a white blob" />
+</Gallery>
+
+<Gallery title="Pictures">
+  <Media id="sys-imagery-treated" src="system/imagery-treated.png" title="the four Leonardo women" caption="pixel · sfumato colour at 3 px cells" />
+  <Media id="sys-resolve" src="site/shots/landing-hero-resolve-1440.png" title="the resolve" caption="frozen at 680 ms: the next set arrives as ramp cells before the dots settle" />
+</Gallery>
+
+### Motion
+
+Two speeds, matching the two halves of the brand. **Smoke eases** (`cubic-bezier(0.22, 1, 0.36, 1)`, 640 ms): pictures
+resolve and cross-fade slowly, the way an image comes out of noise. **Signal steps** (`steps(4)`, 120 to 240 ms):
+counters, spinners, the cursor and the ramp move in hard steps, like a terminal redrawing. Nothing bounces, nothing
+springs, nothing slides in from off-screen.
+
+<Gallery title="Motion">
+  <Media id="sys-logo-motion" src="system/logo-resolve.mp4" title="logo resolve · 4 s" caption="the 16 × 16 grid starts as noise and settles into ░▒▓█ like a sampler; the word types in behind a cinnabar cursor that blinks twice and leaves" badges={["★"]} />
+  <Media id="sys-loaders" src="system/loaders.mp4" title="loaders · 4 s" caption="the ramp spinner (steps), the ramp bar (linear), a frame resolving (eased)" />
+</Gallery>
+
+### Voice and tone
+
+Speaks like a good operator on Discord at 2 a.m.: short, exact, unbothered. Numbers over adjectives. Never says what
+the content is for, never winks.
+
+| say | don't say |
+|---|---|
+| Same face. Every set. | Create stunning AI influencers in seconds! |
+| 24 photos · 3 min · face lock 0.97 | Ultra-realistic, mind-blowing quality |
+| Nora's set 0412 is ready. 2 frames cut: hands, drift. | Your content is ready! 🔥🔥 |
+| Shoot 24 more | Generate magic ✨ |
+| For operators who run AI talent | Make $10k/month with your AI girlfriend |
+| Re-shoot 2 | Oops! Something went wrong 😢 |
+| SFW preview | Spicy / uncensored / NSFW unlocked |
+
+Rules: sentence case everywhere, full stops on headlines, no exclamation marks, no emoji in product copy, numbers as
+digits, units with a space (`3 min`, `24 / 24` in tables, `18/24` inline). The model is "she" or her name, never "it".
+</Section>
+
+<Section id="product" title="Surfaces" badges={["landing", "workspace", "1440 + 390"]} open>
+Two real pages in `site/`: the landing (`index.html`) and the workspace (`workspace.html`), Tailwind on top of `tokens.css`, pictures through `treat.js`. Every number, price and the domain (`sfumato.studio`) is a placeholder. The landing's hero rotates the four Leonardo women; the workspace section is "Many hands. One face.": Leonardo's workshop painted the master's face again and again, the way an agency shoots one model every week.
+
+**The product language.** Smoke is the grid: prints with a 2 px radius, nothing on top but a mono tag. Signal is everything around it: frames still rendering are drawn as the sampler sees them (`▓ 80%`, `░ 20%`), queued frames are dither, progress is the **ramp bar**, red is only for what is live.
+
+<Gallery title="Landing page">
+  <Media id="p-landing-1440" src="site/shots/landing-1440.png" title="landing · 1440 full page" caption="hero, numbers, the workspace, cast → shoot → drop, roster at scale, pricing, the close" />
+  <Media id="p-landing-390" src="site/shots/landing-390-sheet.png" title="landing · 390" caption="the phone page, cut into columns so it reads at once" />
+</Gallery>
+
+<Gallery title="Workspace: a model's photo set">
+  <Media id="p-ws-1440" src="site/shots/workspace-1440@2x.png" title="workspace · 1440" caption="roster sidebar, Nora's set 0412: picked (white frame), cut with a reason (06 hands, 16 face drift), rendering frames as noise, queued as dither; inspector with the ramp bar, approve, destinations, log" badges={["★"]} />
+  <Media id="p-ws-390" src="site/shots/workspace-390.png" title="workspace · 390" caption="the same screen on a phone: 3-column grid, inspector below" />
+</Gallery>
+</Section>
+
+<Section id="applications" title="Applications" badges={["OG", "X header", "profile grid", "business card"]} open>
+<Gallery title="Social">
+  <Media id="a-og" src="apps/og-1200x630.png" title="OG image · 1200 × 630" caption="lockup, the headline, one line of who it is for, the domain with the dot; the face half signal, half smoke" badges={["★"]} />
+  <Media id="a-x" src="apps/x-header-1500x500.png" title="X header · 1500 × 500" caption="the left 40 % stays empty for the avatar and the bio overlap; the face sits centre-right where every crop keeps it" />
+  <Media id="a-ig" src="apps/ig-profile.png" title="profile grid mock" caption="every third tile is signal (type, the mark, a changelog, a frame mid-render), the rest is the model in the house grade; generic phone UI, not a real app's chrome" />
+</Gallery>
+<Gallery title="Print">
+  <Media id="a-card" src="apps/business-card.png" title="business card · 85 × 55 mm" caption="front: lockup, name, contact in mono, one red dot; back: the ramp stretched full bleed. Name and phone are placeholders" />
+</Gallery>
+</Section>
+
+<Section id="assets" title="Assets" badges={["tokens.css", "treat.js", "branding.md"]} open>
+Everything is built from code in `src/` and can be rebuilt with `src/rebuild_logo.sh` (logo, exports, context sheet,
+motion, applications, site screenshots).
+
+| file | what |
+|---|---|
+| `assets/sfumato-mark.svg` | the mark, `currentColor`, 16 × 16 viewBox (use this on the website) |
+| `assets/sfumato-mark-dark.svg` · `-light.svg` | the mark in bone / in lamp |
+| `assets/sfumato-lockup.svg` · `-dark.svg` · `-light.svg` | mark + wordmark, outlined paths, `currentColor` / bone / lamp |
+| `assets/sfumato-wordmark-dark.svg` · `-light.svg` | wordmark alone |
+| `assets/favicon.svg` · `favicon-16/32/48.png` | favicon (bone mark on a lamp square, full bleed) |
+| `assets/apple-touch-icon.svg` · `-180.png` | iOS home screen |
+| `assets/app-icon.svg` · `app-icon-1024.png` | app icon master |
+| `assets/avatar.svg` · `avatar-408.png` · `avatar-square-408.png` · `avatar-light-408.png` | social avatars |
+| `assets/sfumato-lockup-dark-1024w.png` · `-light-1024w.png` | lockup bitmaps for decks and docs |
+| `assets/og-1200x630.png` · `x-header-1500x500.png` | social images |
+| `tokens.css` | colour (OKLCH, hex in comments), roles for dark and light, type, space, radii, motion |
+| `branding.md` | the written system: strategy, logo rules, colour, type, imagery, motion, voice |
+| `site/index.html` · `site/workspace.html` | landing and workspace, HTML + Tailwind CDN on `tokens.css` |
+| `site/treat.js` | the picture treatment: pixel · sfumato colour, used by every page and application |
+| `fonts/` | Martian Mono and Host Grotesk (Google Fonts, SIL OFL 1.1), plus the rejected candidates |
+
+<Code src="src/colors.md" title="colours and contrast (computed by palette.py, every text pair ≥ 4.5:1)" />
+<Code src="tokens.css" title="tokens.css" />
+<Code src="site/treat.js" title="site/treat.js" />
+<Code src="CREDITS.md" title="CREDITS.md" />
+<Code src="branding.md" title="branding.md" />
+</Section>
+
+<Section id="log" title="Decision log" badges={["how we got here"]}>
+- **17 Nov:** three designers built three directions from zero (A light editorial, B dark atelier, C Smoke & Signal). C won.
+- **18 Nov:** pictures became public-domain paintings from Leonardo's period; no AI-generated people, ever.
+- **18 Nov:** A/B of the picture treatment (below): pixel or ASCII × black and white or sfumato colour. **2 · pixel · sfumato colour** won on the grid and the full landing, and is now the system.
+- **18 Nov:** type pairing A or C (below): **A kept**.
+- **17 Nov:** logo Ramp R1, one colour (below).
+</Section>
+
+<Section id="ab" title="Decision log · how the pictures are drawn" badges={["A/B 18 Nov", "picked: 2 · pixel · sfumato colour"]}>
+**Locked: 2, pixel · sfumato colour** (your 👍 on its grid and full landing); it is now the landing's default. The design is the old C, unchanged. Only the pictures change: every painting on the landing is drawn treated, never raw, in one of four ways. Hero rotation: the four Leonardo women (Belle Ferronnière, Lady with an Ermine, Mona Lisa, Ginevra de' Benci). Live: [pixel-bw](http://127.0.0.1:8811/site/index.html?v=pixel-bw) · [pixel-color](http://127.0.0.1:8811/site/index.html?v=pixel-color) · [ascii-bw](http://127.0.0.1:8811/site/index.html?v=ascii-bw) · [ascii-color](http://127.0.0.1:8811/site/index.html?v=ascii-color).
+
+<Gallery title="Hero · the same set in four treatments">
+  <Media id="ab-hero-pixel-bw" src="img/ab/hero-crop-pixel-bw.jpg" title="1 · pixel · black and white" caption="Bayer dots in bone on lamp black: the mid-resolve you loved, held" />
+  <Media id="ab-hero-pixel-color" src="img/ab/hero-crop-pixel-color.jpg" badges={["★ locked"]} title="2 · pixel · sfumato colour" caption="same dots, each takes the nearest pigment: umber, sienna, ochre, bone, cinnabar, lapis" />
+  <Media id="ab-hero-ascii-bw" src="img/ab/hero-crop-ascii-bw.jpg" title="3 · ASCII · black and white" caption="the ramp . : - = + * # % @ in Martian Mono" />
+  <Media id="ab-hero-ascii-color" src="img/ab/hero-crop-ascii-color.jpg" title="4 · ASCII · sfumato colour" caption="the same characters in the pigments" />
+</Gallery>
+
+<Gallery title="The workspace grid · twelve paintings in each treatment">
+  <Media id="ab-grid-pixel-bw" src="img/ab/grid-pixel-bw.jpg" title="1 · pixel · black and white" />
+  <Media id="ab-grid-pixel-color" src="img/ab/grid-pixel-color.jpg" title="2 · pixel · sfumato colour" />
+  <Media id="ab-grid-ascii-bw" src="img/ab/grid-ascii-bw.jpg" title="3 · ASCII · black and white" />
+  <Media id="ab-grid-ascii-color" src="img/ab/grid-ascii-color.jpg" title="4 · ASCII · sfumato colour" />
+</Gallery>
+
+<Gallery title="Full landing per variant">
+  <Media id="ab-full-pixel-bw" src="img/ab/full-pixel-bw.png" title="1 · pixel · bw" />
+  <Media id="ab-full-pixel-color" src="img/ab/full-pixel-color.png" title="2 · pixel · colour" />
+  <Media id="ab-full-ascii-bw" src="img/ab/full-ascii-bw.png" title="3 · ASCII · bw" />
+  <Media id="ab-full-ascii-color" src="img/ab/full-ascii-color.png" title="4 · ASCII · colour" />
+</Gallery>
+
+<Note id="ab-pick" placeholder="1, 2, 3, 4 or a mix (e.g. hero 1, grid 2)? 👍 a card works too" />
+</Section>
+
+<Section id="moodboard" title="Decision log · moodboard (17 Nov)" badges={["exploration"]}>
+Every image below is rendered in this folder from code (`src/`), with one public-domain source: Leonardo's *La Scapigliata*
+(c. 1500–05), regraded into the brand's warm black-and-bone duotone. No borrowed images; references are links above.
+
+<Gallery title="Smoke & Signal">
+  <Media id="m-smoke-signal" src="mood/smoke-signal.png" title="the signature: one face, half signal, half smoke" caption="ASCII density ramp on the left dissolving into the regraded painting: the brand idea in one picture" badges={["★ signature"]} />
+  <Media id="m-resolve" src="mood/resolve.png" title="resolve: noise → face in 30 steps" caption="what a diffusion sampler does, and what sfumato means: the edge arrives last" />
+  <Media id="m-feed" src="mood/feed-grid.png" title="composition: the feed grid" caption="smoke tiles (the model) alternate with signal tiles (type, ASCII, dither); red only for what is live right now" />
+</Gallery>
+
+<Gallery title="Material">
+  <Media id="m-texture" src="mood/texture.png" title="texture: one gradient, four ways" caption="ordered dither, halftone, ASCII ramp, grain. The brand uses the ramp and the grain; dither only for the mark's pixels" />
+  <Media id="m-colour" src="mood/colour-study.png" title="colour: lamp, smoke, bone, cinnabar" caption="58% lamp black, warm greys, bone paper, 3% cinnabar. Black text on the red button (5.3:1), not white" />
+  <Media id="m-type" src="mood/type-study.png" title="type: four pairings" caption="A wins: Martian Mono for the voice (condensed, tight); body moves to Host Grotesk from C, which is warmer than Hanken. Doto is a gimmick" badges={["A + C body ★"]} />
+</Gallery>
+</Section>
+
+<Section id="type-ab" title="Decision log · type pairing (A kept)" badges={["decided 18 Nov: A"]}>
+On the type study you liked **C** (Host Grotesk 600 for the voice, DM Mono for data). We set the landing in both. **A stays**: Smoke & Signal needs the type to be the hard signal against the soft pictures; the condensed Martian Mono headline is that signal, and it is the logo's own voice. C is prettier on its own and softens the one thing that should stay exact.
+
+<Gallery title="Hero">
+  <Media id="type-hero-a" src="img/type/hero-a.png" title="A · Martian Mono / Host Grotesk (kept)" caption="the condensed mono headline: signal, terminal, the brand's voice since round 1" />
+  <Media id="type-hero-c" src="img/type/hero-c.png" title="C · Host Grotesk 600 / DM Mono" caption="a tight grotesk headline: warmer and more editorial; mono only for data" />
+</Gallery>
+
+<Gallery title="Full landing">
+  <Media id="type-page-a" src="img/type/page-a.png" title="A · full landing" />
+  <Media id="type-page-c" src="img/type/page-c.png" title="C · full landing" />
+</Gallery>
+
+<Note id="type-pick" placeholder="A or C? 👍 a card works too" />
+</Section>
+
+<Section id="logo-log" title="Decision log · logo exploration (17 Nov)" badges={["Ramp chosen"]}>
+Five directions, sketched on a 16 × 16 pixel grid so each was judged at 16 px; then four refinements of Ramp. R1 (four columns, one colour) won; R2's cinnabar column was strong in a tab but broke in one colour.
+
+<Gallery title="Sketches">
+  <Media id="logo-sketches" src="logo/sketches-v1.png" title="five directions" caption="Ramp reads at 16 px and is the brand idea itself. Lit sphere is an egg, Smoke S reads as a 5, Signal dot is a virus, Resolve is a beer glass" badges={["★ Ramp"]} />
+  <Media id="logo-refine" src="logo/refine-v1.png" title="Ramp, four refinements" caption="R1 four columns ★ · R2 cinnabar █ (strong in a tab, but the logo stops working in one colour) · R3 loses ░, the most recognisable step · R4 diagonal is a staircase" badges={["★ R1"]} />
+</Gallery>
+</Section>

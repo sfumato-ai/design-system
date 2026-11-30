@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset=utf-8><link rel=stylesheet href="../tokens.css"><link rel=stylesheet href="../site/fonts.css"><style>
+*{box-sizing:border-box}body{margin:0;width:1400px;height:820px;background:#2a2522;display:flex;align-items:center;justify-content:center;gap:60px;font-family:var(--font-sans)}
+.m{font-family:var(--font-mono);font-stretch:87.5%}
+.card{width:595px;height:385px;border-radius:6px;position:relative;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3)}
+.cap{position:absolute;bottom:-34px;left:0;font:400 12px var(--font-mono);color:#a39d98}
+</style></head><body>
+<div style="position:relative"><div class=card style="background:#0d0b09;color:#f4efe7">
+ <img src="sfumato-lockup-dark.svg" style="position:absolute;left:40px;top:40px;height:24px">
+ <div style="position:absolute;left:40px;bottom:40px">
+  <div style="font:600 19px var(--font-sans)">Name Surname</div>
+  <div class=m style="font-size:12px;color:#a39d98;margin-top:6px">founder</div>
+  <div class=m style="font-size:12px;line-height:1.75;color:#c8c3bd;margin-top:22px">name@sfumato.studio<br>+00 00 000 00 00<br>sfumato.studio</div></div>
+ <div class=m style="position:absolute;right:40px;bottom:40px;font-size:11px;color:#847f7a;display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:#ee4b2b"></span>same face · every set</div>
+</div><div class=cap>front · 85 × 55 mm · uncoated black, bone ink</div></div>
+<div style="position:relative"><div class=card id=back style="background:#0d0b09"></div><div class=cap>back · the ramp, full bleed, bone ink on black</div></div>
+<script>
+// [Agent] The back is the logo's ramp stretched across the card: 4x4 Bayer thresholds, density rising left to right.
+const B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]].map(r=>r.map(v=>v/16+1/32));
+const el=document.getElementById('back'),c=document.createElement('canvas');c.width=595;c.height=385;el.appendChild(c);
+const x=c.getContext('2d');x.fillStyle='#f4efe7';const s=12,cols=52,rows=33;
+for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){const d=(Math.min(3,Math.floor(k/13))+1)/4;if(d>B[r%4][k%4])x.fillRect(k*s-1,r*s,s+1,s);}
+</script>
+</body></html>

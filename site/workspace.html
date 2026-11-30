@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nora · set 0412 · Sfumato</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="fonts.css">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { bg: "var(--bg)", surface: "var(--surface)", raised: "var(--raised)", line: "var(--line)", strong: "var(--line-strong)",
+    ink: "var(--text)", muted: "var(--text-muted)", faint: "var(--text-faint)", accent: "var(--accent)",
+    "accent-ink": "var(--accent-ink)", "accent-text": "var(--accent-text)" },
+  fontFamily: { mono: ["Martian Mono", "ui-monospace", "monospace"], sans: ["Host Grotesk", "system-ui", "sans-serif"] },
+} } };
+</script>
+<style>
+  body { background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  .mono { font-family: var(--font-mono); font-stretch: 87.5%; }
+  .label { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--text-faint); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; }
+  .tile { position: relative; aspect-ratio: 4/5; overflow: hidden; border-radius: var(--r-print); background: var(--surface); }
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile .tag { position: absolute; left: 6px; bottom: 6px; font-family: var(--font-mono); font-stretch: 87.5%; font-size: 10px;
+               background: color-mix(in oklab, var(--bg) 82%, transparent); padding: 2px 5px; border-radius: 3px; }
+  .tile.pick { outline: 2px solid var(--text); outline-offset: -2px; }
+  .tile.cut img { opacity: .28; filter: grayscale(1); }
+  .ph { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint);
+        border: 1px dashed var(--line-strong); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+  .nav a { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 6px; color: var(--text-muted); font-size: 14px; font-weight: 500; }
+  .nav a.on { background: var(--raised); color: var(--text); }
+  .glyph { font-family: var(--font-mono); font-size: 12px; width: 16px; text-align: center; color: var(--text-faint); }
+  .rampbar { position: relative; height: 8px; background: var(--raised); border-radius: 1px; overflow: hidden; }
+  .rampbar > i { position: absolute; inset: 0 auto 0 0; background: var(--text); }
+  .rampbar > i::after { content: ""; position: absolute; left: 100%; top: 0; width: 24px; height: 8px;
+                        background: url(ramp-tail.svg) 0 0 / 24px 8px; image-rendering: pixelated; }
+</style>
+</head>
+<body class="lg:min-h-screen">
+<div class="flex lg:min-h-screen">
+
+  <!-- sidebar -->
+  <aside class="sticky top-0 hidden h-screen w-[232px] flex-none flex-col border-r border-line bg-bg px-3 py-4 lg:flex">
+    <div class="flex items-center justify-between px-2"><img src="sfumato-lockup-dark.svg" class="h-4" alt="sfumato"><span class="mono text-[11px] text-faint">⌘K</span></div>
+    <button class="mono mt-6 flex items-center justify-between rounded-md border border-line px-3 py-2 text-left text-[12px]"><span>northside agency</span><span class="text-faint">▾</span></button>
+    <nav class="nav mt-5 flex flex-col gap-0.5">
+      <a class="on"><span class="glyph">▦</span>Roster</a>
+      <a><span class="glyph">▤</span>Sets</a>
+      <a><span class="glyph">▶</span>Clips</a>
+      <a><span class="glyph">≡</span>Queue <span class="ml-auto flex items-center gap-1.5 mono text-[11px] text-faint"><span class="dot"></span>3</span></a>
+      <a><span class="glyph">◐</span>Looks</a>
+      <a><span class="glyph">↗</span>Exports</a>
+    </nav>
+    <div class="label mt-8 px-2">Models · 12</div>
+    <div class="mt-2 flex flex-col gap-0.5 text-[14px]">
+      <a class="flex items-center gap-2.5 rounded-md bg-raised px-2 py-1.5"><img alt="" src="assets/set-01.jpg" class="h-6 w-6 rounded-full object-cover"><span class="font-medium">Nora</span><span class="dot ml-auto"></span></a>
+      <a class="flex items-center gap-2.5 px-2 py-1.5 text-muted"><img alt="" src="assets/set-05.jpg" class="h-6 w-6 rounded-full object-cover grayscale">Ivy<span class="dot ml-auto"></span></a>
+      <a class="flex items-center gap-2.5 px-2 py-1.5 text-muted"><img alt="" src="assets/set-03.jpg" class="h-6 w-6 rounded-full object-cover grayscale">Mara<span class="dot ml-auto"></span></a>
+      <a class="flex items-center gap-2.5 px-2 py-1.5 text-muted"><img alt="" src="assets/set-08.jpg" class="h-6 w-6 rounded-full object-cover grayscale">Jun<span class="mono ml-auto text-[10px] text-faint">queued</span></a>
+      <a class="flex items-center gap-2.5 px-2 py-1.5 text-muted"><img alt="" src="assets/set-06.jpg" class="h-6 w-6 rounded-full object-cover grayscale">Elle</a>
+      <a class="flex items-center gap-2.5 px-2 py-1.5 text-faint"><span class="glyph">+</span>New model</a>
+    </div>
+    <div class="mt-auto rounded-[10px] border border-line p-3">
+      <div class="flex items-center justify-between"><span class="label">This month</span><span class="ph">placeholder</span></div>
+      <div class="rampbar mt-2.5"><i style="width:62%"></i></div>
+      <div class="mono mt-1.5 text-[11px] text-faint">412 / 600 sets</div>
+    </div>
+  </aside>
+
+  <!-- main -->
+  <main class="flex min-w-0 flex-1 flex-col">
+    <header class="flex h-14 flex-none items-center gap-3 border-b border-line px-4 lg:px-6">
+      <img src="sfumato-mark-dark.svg" class="h-4 w-4 lg:hidden" alt="sfumato">
+      <div class="mono truncate text-[12px] text-faint">roster <span class="mx-1">/</span> nora <span class="mx-1">/</span> <span class="text-ink">set 0412</span></div>
+      <div class="ml-auto flex items-center gap-2">
+        <button class="mono hidden rounded-md border border-line px-3 py-1.5 text-[12px] font-semibold sm:block">Export ▾</button>
+        <button class="mono rounded-md bg-accent px-3 py-1.5 text-[12px] font-semibold text-accent-ink">Shoot<span class="hidden sm:inline"> 24 more</span></button>
+      </div>
+    </header>
+
+    <div class="flex min-h-0 flex-col xl:flex-1 xl:flex-row">
+      <section class="min-w-0 flex-1 px-4 py-5 lg:px-6">
+        <!-- model header -->
+        <div class="flex items-center gap-4">
+          <img src="assets/set-01.jpg" class="h-14 w-14 rounded-full object-cover" alt="">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2"><h1 class="mono text-[22px] font-medium tracking-[-0.02em]">Nora</h1><span class="mono rounded border border-line px-1.5 text-[10px] text-muted">identity v3 · locked</span></div>
+            <div class="mono mt-1 truncate text-[11.5px] text-faint">41 sets · 984 photos · 37 clips · face lock 0.97 <span class="ph ml-1">placeholder</span></div>
+          </div>
+        </div>
+        <div class="mt-5 flex gap-5 border-b border-line text-[14px] font-medium">
+          <a class="border-b-2 border-ink pb-2.5">Sets</a><a class="pb-2.5 text-muted">Clips</a><a class="pb-2.5 text-muted">Reference</a><a class="pb-2.5 text-muted">Looks</a>
+        </div>
+
+        <!-- set bar -->
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div class="mono text-[13px] font-medium">set 0412 · late window</div>
+          <div class="mono flex items-center gap-1.5 text-[11.5px] text-muted"><span class="dot"></span>rendering 18/24 · 2m 41s</div>
+          <div class="mono ml-auto flex gap-1 text-[11px]">
+            <span class="rounded bg-raised px-2 py-1">all 24</span><span class="px-2 py-1 text-faint">picked 9</span><span class="px-2 py-1 text-faint">cut 2</span>
+          </div>
+        </div>
+
+        <!-- the grid -->
+        <div class="mt-4 grid grid-cols-3 gap-1.5 sm:grid-cols-4 md:grid-cols-6">
+          <div class="tile pick"><img src="assets/set-01.jpg" alt=""><span class="tag">01 ✓</span></div>
+          <div class="tile"><img src="assets/set-02.jpg" alt=""><span class="tag">02</span></div>
+          <div class="tile pick"><img src="assets/set-03.jpg" alt=""><span class="tag">03 ✓</span></div>
+          <div class="tile"><img src="assets/set-04.jpg" alt=""><span class="tag">04</span></div>
+          <div class="tile pick"><img src="assets/set-05.jpg" alt=""><span class="tag">05 ✓</span></div>
+          <div class="tile cut"><img src="assets/set-06.jpg" alt=""><span class="tag">06 ✕ hands</span></div>
+          <div class="tile pick"><img src="assets/set-07.jpg" alt=""><span class="tag">07 ✓</span></div>
+          <div class="tile"><img src="assets/set-08.jpg" alt=""><span class="tag">08</span></div>
+          <div class="tile pick"><img src="assets/set-09.jpg" alt=""><span class="tag">09 ✓</span></div>
+          <div class="tile"><img src="assets/set-04.jpg" style="transform:scaleX(-1)" alt=""><span class="tag">10</span></div>
+          <div class="tile pick"><img src="assets/set-02.jpg" style="transform:scaleX(-1)" alt=""><span class="tag">11 ✓</span></div>
+          <div class="tile"><img src="assets/set-09.jpg" style="transform:scaleX(-1)" alt=""><span class="tag">12</span></div>
+          <div class="tile"><img src="assets/set-03.jpg" style="transform:scaleX(-1)" alt=""><span class="tag">13</span></div>
+          <div class="tile pick"><img src="assets/set-08.jpg" style="transform:scaleX(-1)" alt=""><span class="tag">14 ✓</span></div>
+          <div class="tile"><img src="assets/set-05.jpg" style="transform:scaleX(-1)" alt=""><span class="tag">15</span></div>
+          <div class="tile cut"><img src="assets/set-01.jpg" style="transform:scaleX(-1)" alt=""><span class="tag">16 ✕ drift</span></div>
+          <div class="tile pick"><img src="assets/set-06.jpg" style="transform:scaleX(-1)" alt=""><span class="tag">17 ✓</span></div>
+          <div class="tile"><img src="assets/set-07.jpg" style="transform:scaleX(-1)" alt=""><span class="tag">18</span></div>
+          <div class="tile"><img src="img/pending-3.jpg" alt=""><span class="tag">19 ▓ 80%</span></div>
+          <div class="tile"><img src="img/pending-2.jpg" alt=""><span class="tag">20 ▒ 50%</span></div>
+          <div class="tile"><img src="img/pending-1.jpg" alt=""><span class="tag">21 ░ 20%</span></div>
+          <div class="tile"><img src="img/queued.png" style="opacity:.5" alt=""><span class="tag text-faint">22 queued</span></div>
+          <div class="tile"><img src="img/queued.png" style="opacity:.3" alt=""><span class="tag text-faint">23 queued</span></div>
+          <div class="tile"><img src="img/queued.png" style="opacity:.18" alt=""><span class="tag text-faint">24 queued</span></div>
+        </div>
+        <div class="mono mt-3 text-[10px] text-faint">imagery: La Scapigliata, Leonardo da Vinci, public domain, regraded · placeholder for a model</div>
+      </section>
+
+      <!-- inspector -->
+      <aside class="w-full flex-none border-t border-line px-4 py-5 xl:w-[320px] xl:border-l xl:border-t-0 lg:px-5">
+        <div class="label">Set 0412</div>
+        <dl class="mono mt-3 grid grid-cols-[88px_1fr] gap-y-2 text-[12px]">
+          <dt class="text-faint">look</dt><dd>late window</dd>
+          <dt class="text-faint">place</dt><dd>apartment, morning</dd>
+          <dt class="text-faint">wardrobe</dt><dd>oversized knit, denim</dd>
+          <dt class="text-faint">frames</dt><dd>4:5 · 9:16 · 1:1</dd>
+          <dt class="text-faint">count</dt><dd>24</dd>
+          <dt class="text-faint">identity</dt><dd>nora v3 <span class="text-faint">· locked 12 oct</span></dd>
+        </dl>
+        <div class="mt-5 rounded-[10px] border border-line bg-surface p-3">
+          <div class="flex items-center justify-between"><span class="label">Progress</span><span class="mono text-[11px] text-muted">18 / 24</span></div>
+          <div class="rampbar mt-3"><i style="width:75%"></i></div>
+        </div>
+        <div class="mt-5 flex gap-2">
+          <button class="mono flex-1 rounded-md bg-ink px-3 py-2 text-[12px] font-semibold text-bg">Approve 9</button>
+          <button class="mono flex-1 rounded-md border border-line px-3 py-2 text-[12px] font-semibold">Re-shoot 2</button>
+        </div>
+        <div class="label mt-7">Send to</div>
+        <div class="mt-2 flex flex-col gap-1.5 text-[13px]">
+          <label class="flex items-center gap-2.5"><span class="mono text-[12px]">[x]</span>OnlyFans vault · full set</label>
+          <label class="flex items-center gap-2.5"><span class="mono text-[12px]">[x]</span>Instagram · 4:5 · SFW crop</label>
+          <label class="flex items-center gap-2.5 text-muted"><span class="mono text-[12px]">[ ]</span>TikTok · 9:16 · clip</label>
+        </div>
+        <div class="label mt-7">Log</div>
+        <div class="mono mt-2 flex flex-col gap-1 text-[11px] leading-[1.6] text-faint">
+          <div><span class="text-muted">09:41</span> 18 rendered · 0 drift</div>
+          <div><span class="text-muted">09:40</span> 16 cut: face drift 0.81</div>
+          <div><span class="text-muted">09:39</span> 06 cut: hands</div>
+          <div><span class="text-muted">09:38</span> set started by lea</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+<script src="treat.js"></script>
+</body>
+</html>

@@ -1,0 +1,498 @@
+{
+ "hero-1.jpg": {
+  "slug": "leonardo-belle-ferronniere",
+  "cx": 0.45,
+  "cy": 0.3,
+  "h": 0.74,
+  "size": [
+   1000,
+   1250
+  ]
+ },
+ "hero-2.jpg": {
+  "slug": "leonardo-ermine",
+  "cx": 0.55,
+  "cy": 0.22,
+  "h": 0.74,
+  "size": [
+   1000,
+   1250
+  ]
+ },
+ "hero-3.jpg": {
+  "slug": "luini-lady-nga",
+  "cx": 0.5,
+  "cy": 0.25,
+  "h": 0.72,
+  "size": [
+   1000,
+   1250
+  ]
+ },
+ "hero-4.jpg": {
+  "slug": "oggiono-cherries",
+  "cx": 0.48,
+  "cy": 0.22,
+  "h": 0.7,
+  "size": [
+   1000,
+   1250
+  ]
+ },
+ "hero-5.jpg": {
+  "slug": "boltraffio-flowers",
+  "cx": 0.5,
+  "cy": 0.22,
+  "h": 0.7,
+  "size": [
+   1000,
+   1250
+  ]
+ },
+ "set-01.jpg": {
+  "slug": "leonardo-benois",
+  "cx": 0.42,
+  "cy": 0.23,
+  "h": 0.42
+ },
+ "set-02.jpg": {
+  "slug": "leonardo-carnation",
+  "cx": 0.47,
+  "cy": 0.18,
+  "h": 0.45
+ },
+ "set-03.jpg": {
+  "slug": "luini-roseto",
+  "cx": 0.6,
+  "cy": 0.13,
+  "h": 0.45
+ },
+ "set-04.jpg": {
+  "slug": "cesare-lamb",
+  "cx": 0.6,
+  "cy": 0.25,
+  "h": 0.32
+ },
+ "set-05.jpg": {
+  "slug": "leonardo-ginevra",
+  "cx": 0.5,
+  "cy": 0.33,
+  "h": 0.6
+ },
+ "set-06.jpg": {
+  "slug": "giampietrino-cherries",
+  "cx": 0.62,
+  "cy": 0.18,
+  "h": 0.45
+ },
+ "set-07.jpg": {
+  "slug": "luini-catherine",
+  "cx": 0.72,
+  "cy": 0.18,
+  "h": 0.45
+ },
+ "set-08.jpg": {
+  "slug": "oggiono-ng",
+  "cx": 0.53,
+  "cy": 0.18,
+  "h": 0.45
+ },
+ "set-09.jpg": {
+  "slug": "botticelli-berlin",
+  "cx": 0.43,
+  "cy": 0.22,
+  "h": 0.6
+ },
+ "set-10.jpg": {
+  "slug": "boltraffio-clark",
+  "cx": 0.6,
+  "cy": 0.4,
+  "h": 0.8,
+  "kind": "noise",
+  "p": 0.8
+ },
+ "set-11.jpg": {
+  "slug": "leonardo-head-virgin",
+  "cx": 0.5,
+  "cy": 0.4,
+  "h": 1.0,
+  "kind": "noise",
+  "p": 0.3
+ },
+ "set-12.jpg": {
+  "slug": "leonardo-leda",
+  "cx": 0.55,
+  "cy": 0.45,
+  "h": 0.95,
+  "kind": "dither"
+ },
+ "av-nora.jpg": {
+  "slug": "leonardo-head-woman",
+  "cx": 0.45,
+  "cy": 0.46,
+  "h": 0.32,
+  "size": [
+   96,
+   96
+  ]
+ },
+ "av-ivy.jpg": {
+  "slug": "raphael-unicorn",
+  "cx": 0.47,
+  "cy": 0.2,
+  "h": 0.24,
+  "size": [
+   96,
+   96
+  ]
+ },
+ "av-mara.jpg": {
+  "slug": "antonello-annunciata",
+  "cx": 0.5,
+  "cy": 0.31,
+  "h": 0.26,
+  "size": [
+   96,
+   96
+  ]
+ },
+ "av-jun.jpg": {
+  "slug": "titian-schiavona",
+  "cx": 0.43,
+  "cy": 0.255,
+  "h": 0.21,
+  "size": [
+   96,
+   96
+  ]
+ },
+ "av-elle.jpg": {
+  "slug": "perugino-magdalene",
+  "cx": 0.48,
+  "cy": 0.22,
+  "h": 0.3,
+  "size": [
+   96,
+   96
+  ]
+ },
+ "cast-ramp.jpg": {
+  "slug": "leonardo-scapigliata",
+  "cx": 0.47,
+  "cy": 0.5,
+  "h": 0.9,
+  "kind": "ramp"
+ },
+ "shoot-1.jpg": {
+  "slug": "leonardo-rocks",
+  "cx": 0.6,
+  "cy": 0.1,
+  "h": 0.4,
+  "size": [
+   600,
+   750
+  ]
+ },
+ "shoot-2.jpg": {
+  "slug": "leonardo-yarnwinder",
+  "cx": 0.33,
+  "cy": 0.17,
+  "h": 0.5,
+  "size": [
+   600,
+   750
+  ]
+ },
+ "shoot-3.jpg": {
+  "slug": "giampietrino-madonna",
+  "cx": 0.47,
+  "cy": 0.17,
+  "h": 0.45,
+  "size": [
+   600,
+   750
+  ]
+ },
+ "shoot-4.jpg": {
+  "slug": "oggiono-catherine",
+  "cx": 0.72,
+  "cy": 0.27,
+  "h": 0.45,
+  "size": [
+   600,
+   750
+  ]
+ },
+ "drop-916.jpg": {
+  "slug": "luini-holy-family",
+  "cx": 0.37,
+  "cy": 0.12,
+  "h": 0.6,
+  "size": [
+   540,
+   960
+  ]
+ },
+ "drop-11.jpg": {
+  "slug": "luini-louvre",
+  "cx": 0.47,
+  "cy": 0.1,
+  "h": 0.35,
+  "size": [
+   600,
+   600
+  ]
+ },
+ "drop-45.jpg": {
+  "slug": "giampietrino-apple",
+  "cx": 0.62,
+  "cy": 0.17,
+  "h": 0.45,
+  "size": [
+   600,
+   750
+  ]
+ },
+ "_credits": {
+  "leonardo-belle-ferronniere": {
+   "title": "La Belle Ferronnière",
+   "artist": "Leonardo da Vinci",
+   "date": "c. 1495",
+   "collection": "Musée du Louvre, Paris",
+   "group": "Leonardo",
+   "short": "Belle Ferronnière"
+  },
+  "leonardo-ermine": {
+   "title": "Lady with an Ermine",
+   "artist": "Leonardo da Vinci",
+   "date": "c. 1490",
+   "collection": "National Museum, Kraków",
+   "group": "Leonardo",
+   "short": "Lady with an Ermine"
+  },
+  "luini-lady-nga": {
+   "title": "Portrait of a Lady",
+   "artist": "Bernardino Luini",
+   "date": "1520–25",
+   "collection": "National Gallery of Art, Washington",
+   "group": "Luini",
+   "short": "Portrait of a Lady"
+  },
+  "oggiono-cherries": {
+   "title": "Girl with Cherries",
+   "artist": "Marco d'Oggiono (attr.)",
+   "date": "c. 1491–95",
+   "collection": "Metropolitan Museum of Art, New York",
+   "group": "Marco d'Oggiono",
+   "short": "Girl with Cherries (attr.)"
+  },
+  "boltraffio-flowers": {
+   "title": "Portrait of a Young Girl Crowned with Flowers",
+   "artist": "Giovanni Antonio Boltraffio",
+   "date": "c. 1495–1500",
+   "collection": "North Carolina Museum of Art",
+   "group": "Boltraffio",
+   "short": "Girl Crowned with Flowers"
+  },
+  "leonardo-benois": {
+   "title": "Benois Madonna",
+   "artist": "Leonardo da Vinci",
+   "date": "c. 1478",
+   "collection": "Hermitage Museum, St Petersburg",
+   "group": "Leonardo",
+   "short": "Benois Madonna"
+  },
+  "leonardo-carnation": {
+   "title": "Madonna of the Carnation",
+   "artist": "Leonardo da Vinci",
+   "date": "c. 1475",
+   "collection": "Alte Pinakothek, Munich",
+   "group": "Leonardo",
+   "short": "Madonna of the Carnation"
+  },
+  "luini-roseto": {
+   "title": "Madonna in the Rose Garden",
+   "artist": "Bernardino Luini",
+   "date": "early 16th c.",
+   "collection": "Pinacoteca di Brera, Milan",
+   "group": "Luini",
+   "short": "Madonna in the Rose Garden"
+  },
+  "cesare-lamb": {
+   "title": "The Virgin and Child with a Lamb",
+   "artist": "Cesare da Sesto",
+   "date": "c. 1520",
+   "collection": "Museo Poldi Pezzoli, Milan",
+   "group": "Cesare da Sesto",
+   "short": "Virgin and Child with a Lamb"
+  },
+  "leonardo-ginevra": {
+   "title": "Ginevra de' Benci",
+   "artist": "Leonardo da Vinci",
+   "date": "c. 1474–78",
+   "collection": "National Gallery of Art, Washington",
+   "group": "Leonardo",
+   "short": "Ginevra de' Benci"
+  },
+  "giampietrino-cherries": {
+   "title": "The Virgin and Child by a Window (Madonna of the Cherries)",
+   "artist": "Giampietrino",
+   "date": "1508–10",
+   "collection": "private collection",
+   "group": "Giampietrino",
+   "short": "Madonna of the Cherries"
+  },
+  "luini-catherine": {
+   "title": "Madonna and Child with Sts Catherine and Barbara",
+   "artist": "Bernardino Luini",
+   "date": "1522–25",
+   "collection": "Museum of Fine Arts, Budapest",
+   "group": "Luini",
+   "short": "Madonna with Sts Catherine and Barbara"
+  },
+  "oggiono-ng": {
+   "title": "The Virgin and Child",
+   "artist": "Marco d'Oggiono (attr.)",
+   "date": "c. 1498–1527",
+   "collection": "National Gallery, London",
+   "group": "Marco d'Oggiono",
+   "short": "Virgin and Child (attr.)"
+  },
+  "botticelli-berlin": {
+   "title": "Profile Portrait of a Young Woman",
+   "artist": "Workshop of Sandro Botticelli",
+   "date": "1475–80",
+   "collection": "Gemäldegalerie, Berlin",
+   "group": "Botticelli",
+   "short": "Young Woman in Profile (workshop)"
+  },
+  "boltraffio-clark": {
+   "title": "Head of a Woman (metalpoint)",
+   "artist": "Giovanni Antonio Boltraffio",
+   "date": "c. 1495–97",
+   "collection": "Clark Art Institute, Williamstown",
+   "group": "Boltraffio",
+   "short": "Head of a Woman"
+  },
+  "leonardo-head-virgin": {
+   "title": "The Head of the Virgin in Three-Quarter View Facing Right (detail)",
+   "artist": "Leonardo da Vinci",
+   "date": "1510–13",
+   "collection": "Metropolitan Museum of Art, New York",
+   "group": "Leonardo",
+   "short": "Head of the Virgin"
+  },
+  "leonardo-leda": {
+   "title": "Study for the Head of Leda (RCIN 912516)",
+   "artist": "Leonardo da Vinci",
+   "date": "c. 1505–07",
+   "collection": "Royal Collection",
+   "group": "Leonardo",
+   "short": "Head of Leda"
+  },
+  "leonardo-head-woman": {
+   "title": "The Head of a Woman (RCIN 912663 verso)",
+   "artist": "Leonardo da Vinci",
+   "date": "c. 1510–13",
+   "collection": "Royal Collection",
+   "group": "Leonardo",
+   "short": "Head of a Woman"
+  },
+  "raphael-unicorn": {
+   "title": "Portrait of a Lady with a Unicorn",
+   "artist": "Raphael",
+   "date": "1505–06",
+   "collection": "Galleria Borghese, Rome",
+   "group": "Raphael",
+   "short": "Lady with a Unicorn"
+  },
+  "antonello-annunciata": {
+   "title": "Virgin Annunciate",
+   "artist": "Antonello da Messina",
+   "date": "c. 1475",
+   "collection": "Galleria Regionale della Sicilia, Palermo",
+   "group": "Antonello da Messina",
+   "short": "Virgin Annunciate"
+  },
+  "titian-schiavona": {
+   "title": "La Schiavona",
+   "artist": "Titian",
+   "date": "c. 1510–12",
+   "collection": "National Gallery, London",
+   "group": "Titian",
+   "short": "La Schiavona"
+  },
+  "perugino-magdalene": {
+   "title": "Mary Magdalene",
+   "artist": "Pietro Perugino",
+   "date": "c. 1500",
+   "collection": "Galleria Palatina, Florence",
+   "group": "Perugino",
+   "short": "Mary Magdalene"
+  },
+  "leonardo-scapigliata": {
+   "title": "La Scapigliata",
+   "artist": "Leonardo da Vinci",
+   "date": "c. 1506–08",
+   "collection": "Galleria Nazionale, Parma",
+   "group": "Leonardo",
+   "short": "La Scapigliata (as ramp)"
+  },
+  "leonardo-rocks": {
+   "title": "Virgin of the Rocks (detail)",
+   "artist": "Leonardo da Vinci",
+   "date": "1483–86",
+   "collection": "Musée du Louvre, Paris",
+   "group": "Leonardo",
+   "short": "Virgin of the Rocks"
+  },
+  "leonardo-yarnwinder": {
+   "title": "Madonna of the Yarnwinder",
+   "artist": "School of Leonardo da Vinci",
+   "date": "c. 1501",
+   "collection": "private collection",
+   "group": "Leonardo",
+   "short": "Madonna of the Yarnwinder (school)"
+  },
+  "giampietrino-madonna": {
+   "title": "Madonna with Child",
+   "artist": "Giampietrino",
+   "date": "1520s",
+   "collection": "Hermitage Museum, St Petersburg",
+   "group": "Giampietrino",
+   "short": "Madonna with Child"
+  },
+  "oggiono-catherine": {
+   "title": "The Mystical Marriage of Saint Catherine",
+   "artist": "Marco d'Oggiono",
+   "date": "1490s",
+   "collection": "National Museum, Warsaw",
+   "group": "Marco d'Oggiono",
+   "short": "Marriage of St Catherine"
+  },
+  "luini-holy-family": {
+   "title": "Holy Family with the Infant St John",
+   "artist": "Bernardino Luini",
+   "date": "early 16th c.",
+   "collection": "Museo del Prado, Madrid",
+   "group": "Luini",
+   "short": "Holy Family"
+  },
+  "luini-louvre": {
+   "title": "Virgin and Child with the Young St John the Baptist",
+   "artist": "Bernardino Luini",
+   "date": "early 16th c.",
+   "collection": "private collection",
+   "group": "Luini",
+   "short": "Virgin and Child with St John"
+  },
+  "giampietrino-apple": {
+   "title": "Madonna of the Apple",
+   "artist": "Giampietrino",
+   "date": "c. 1525",
+   "collection": "Pinacoteca di Brera, Milan",
+   "group": "Giampietrino",
+   "short": "Madonna of the Apple"
+  }
+ }
+}

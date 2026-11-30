@@ -1,0 +1,299 @@
+{
+ "tokens": {
+  "lamp-950": {
+   "oklch": "oklch(0.150 0.006 60)",
+   "hex": "#0D0B09",
+   "role": "ground, dark"
+  },
+  "lamp-900": {
+   "oklch": "oklch(0.185 0.007 60)",
+   "hex": "#151210",
+   "role": "surface, dark"
+  },
+  "lamp-850": {
+   "oklch": "oklch(0.225 0.008 60)",
+   "hex": "#1F1B18",
+   "role": "raised, dark"
+  },
+  "smoke-700": {
+   "oklch": "oklch(0.330 0.009 65)",
+   "hex": "#393431",
+   "role": "rules on dark"
+  },
+  "smoke-600": {
+   "oklch": "oklch(0.450 0.010 65)",
+   "hex": "#595450",
+   "role": "muted text on light"
+  },
+  "smoke-500": {
+   "oklch": "oklch(0.600 0.010 70)",
+   "hex": "#847F7A",
+   "role": "faint labels on dark"
+  },
+  "smoke-400": {
+   "oklch": "oklch(0.700 0.010 70)",
+   "hex": "#A39D98",
+   "role": "muted text on dark"
+  },
+  "smoke-300": {
+   "oklch": "oklch(0.820 0.010 75)",
+   "hex": "#C8C3BD",
+   "role": "rules on light"
+  },
+  "bone-200": {
+   "oklch": "oklch(0.900 0.012 80)",
+   "hex": "#E2DDD5",
+   "role": "raised, light"
+  },
+  "bone-100": {
+   "oklch": "oklch(0.955 0.012 80)",
+   "hex": "#F4EFE7",
+   "role": "ink on dark, ground on light"
+  },
+  "bone-50": {
+   "oklch": "oklch(0.982 0.008 80)",
+   "hex": "#FCF9F3",
+   "role": "surface, light"
+  },
+  "cinnabar-400": {
+   "oklch": "oklch(0.700 0.175 35)",
+   "hex": "#F76F4D",
+   "role": "accent text on dark, focus"
+  },
+  "cinnabar-500": {
+   "oklch": "oklch(0.640 0.205 33)",
+   "hex": "#EE4B2B",
+   "role": "the one accent"
+  },
+  "cinnabar-600": {
+   "oklch": "oklch(0.560 0.190 32)",
+   "hex": "#CC361E",
+   "role": "accent on light"
+  }
+ },
+ "roles": {
+  "dark": {
+   "background": "lamp-950",
+   "foreground": "bone-100",
+   "card": "lamp-900",
+   "card-foreground": "bone-100",
+   "popover": "lamp-850",
+   "popover-foreground": "bone-100",
+   "primary": "cinnabar-500",
+   "primary-foreground": "lamp-950",
+   "secondary": "lamp-850",
+   "secondary-foreground": "bone-100",
+   "muted": "lamp-900",
+   "muted-foreground": "smoke-400",
+   "accent": "lamp-850",
+   "accent-foreground": "bone-100",
+   "destructive": "cinnabar-400",
+   "border": "smoke-700",
+   "input": "smoke-700",
+   "ring": "cinnabar-400"
+  },
+  "light": {
+   "background": "bone-100",
+   "foreground": "lamp-950",
+   "card": "bone-50",
+   "card-foreground": "lamp-950",
+   "popover": "bone-50",
+   "popover-foreground": "lamp-950",
+   "primary": "cinnabar-600",
+   "primary-foreground": "bone-50",
+   "secondary": "bone-200",
+   "secondary-foreground": "lamp-950",
+   "muted": "bone-200",
+   "muted-foreground": "smoke-600",
+   "accent": "bone-200",
+   "accent-foreground": "lamp-950",
+   "destructive": "cinnabar-600",
+   "border": "smoke-300",
+   "input": "smoke-300",
+   "ring": "cinnabar-600"
+  }
+ },
+ "default": "dark",
+ "contrast": [
+  {
+   "fg": "bone-100",
+   "bg": "lamp-950",
+   "use": "foreground on background, dark",
+   "kind": "text",
+   "ratio": 17.16,
+   "grade": "AAA",
+   "ok": true
+  },
+  {
+   "fg": "bone-100",
+   "bg": "lamp-900",
+   "use": "card-foreground on card, dark",
+   "kind": "text",
+   "ratio": 16.3,
+   "grade": "AAA",
+   "ok": true
+  },
+  {
+   "fg": "bone-100",
+   "bg": "lamp-850",
+   "use": "popover-foreground on popover, dark",
+   "kind": "text",
+   "ratio": 14.94,
+   "grade": "AAA",
+   "ok": true
+  },
+  {
+   "fg": "lamp-950",
+   "bg": "cinnabar-500",
+   "use": "primary-foreground on primary, dark",
+   "kind": "text",
+   "ratio": 5.31,
+   "grade": "AA",
+   "ok": true
+  },
+  {
+   "fg": "bone-100",
+   "bg": "lamp-850",
+   "use": "secondary-foreground on secondary, dark",
+   "kind": "text",
+   "ratio": 14.94,
+   "grade": "AAA",
+   "ok": true
+  },
+  {
+   "fg": "smoke-400",
+   "bg": "lamp-950",
+   "use": "muted-foreground on background, dark",
+   "kind": "text",
+   "ratio": 7.33,
+   "grade": "AAA",
+   "ok": true
+  },
+  {
+   "fg": "bone-100",
+   "bg": "lamp-850",
+   "use": "accent-foreground on accent, dark",
+   "kind": "text",
+   "ratio": 14.94,
+   "grade": "AAA",
+   "ok": true
+  },
+  {
+   "fg": "cinnabar-400",
+   "bg": "lamp-950",
+   "use": "focus ring, dark",
+   "kind": "ui",
+   "ratio": 6.86,
+   "grade": "AA",
+   "ok": true
+  },
+  {
+   "fg": "smoke-700",
+   "bg": "lamp-950",
+   "use": "rules, dark",
+   "kind": "decorative",
+   "ratio": 1.6,
+   "grade": "<3",
+   "ok": true
+  },
+  {
+   "fg": "lamp-950",
+   "bg": "bone-100",
+   "use": "foreground on background, light",
+   "kind": "text",
+   "ratio": 17.16,
+   "grade": "AAA",
+   "ok": true
+  },
+  {
+   "fg": "lamp-950",
+   "bg": "bone-50",
+   "use": "card-foreground on card, light",
+   "kind": "text",
+   "ratio": 18.69,
+   "grade": "AAA",
+   "ok": true
+  },
+  {
+   "fg": "lamp-950",
+   "bg": "bone-50",
+   "use": "popover-foreground on popover, light",
+   "kind": "text",
+   "ratio": 18.69,
+   "grade": "AAA",
+   "ok": true
+  },
+  {
+   "fg": "bone-50",
+   "bg": "cinnabar-600",
+   "use": "primary-foreground on primary, light",
+   "kind": "text",
+   "ratio": 4.86,
+   "grade": "AA",
+   "ok": true
+  },
+  {
+   "fg": "lamp-950",
+   "bg": "bone-200",
+   "use": "secondary-foreground on secondary, light",
+   "kind": "text",
+   "ratio": 14.54,
+   "grade": "AAA",
+   "ok": true
+  },
+  {
+   "fg": "smoke-600",
+   "bg": "bone-100",
+   "use": "muted-foreground on background, light",
+   "kind": "text",
+   "ratio": 6.53,
+   "grade": "AA",
+   "ok": true
+  },
+  {
+   "fg": "lamp-950",
+   "bg": "bone-200",
+   "use": "accent-foreground on accent, light",
+   "kind": "text",
+   "ratio": 14.54,
+   "grade": "AAA",
+   "ok": true
+  },
+  {
+   "fg": "cinnabar-600",
+   "bg": "bone-100",
+   "use": "focus ring, light",
+   "kind": "ui",
+   "ratio": 4.46,
+   "grade": "AA-large",
+   "ok": true
+  },
+  {
+   "fg": "smoke-300",
+   "bg": "bone-100",
+   "use": "rules, light",
+   "kind": "decorative",
+   "ratio": 1.53,
+   "grade": "<3",
+   "ok": true
+  },
+  {
+   "fg": "smoke-500",
+   "bg": "lamp-950",
+   "use": "faint labels, dark",
+   "kind": "text",
+   "ratio": 4.96,
+   "grade": "AA",
+   "ok": true
+  },
+  {
+   "fg": "cinnabar-400",
+   "bg": "lamp-950",
+   "use": "red words, dark",
+   "kind": "text",
+   "ratio": 6.86,
+   "grade": "AA",
+   "ok": true
+  }
+ ]
+}

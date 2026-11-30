@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sfumato · Same face. Every set.</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="fonts.css">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { bg: "var(--bg)", surface: "var(--surface)", raised: "var(--raised)", line: "var(--line)", strong: "var(--line-strong)",
+    ink: "var(--text)", muted: "var(--text-muted)", faint: "var(--text-faint)", accent: "var(--accent)",
+    "accent-ink": "var(--accent-ink)", "accent-text": "var(--accent-text)" },
+  fontFamily: { mono: ["Martian Mono", "ui-monospace", "monospace"], sans: ["Host Grotesk", "system-ui", "sans-serif"] },
+} } };
+</script>
+<style>
+  body { background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  .mono { font-family: var(--font-mono); font-stretch: 87.5%; }
+  .display { font-family: var(--font-mono); font-stretch: 87.5%; font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+  .label { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--text-faint); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; }
+  .print { border-radius: var(--r-print); }
+  .ph { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint);
+        border: 1px dashed var(--line-strong); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+  .term { font-family: var(--font-mono); font-stretch: 87.5%; font-size: 13px; line-height: 1.75; }
+  @keyframes live { 0%, 60% { opacity: 1 } 61%, 100% { opacity: .35 } }
+  .live { animation: live 1.6s steps(1) infinite; }
+  .rampbar { position: relative; height: 8px; background: var(--raised); border-radius: 1px; overflow: hidden; }
+  .rampbar > i { position: absolute; inset: 0 auto 0 0; background: var(--text); transition: width var(--dur) var(--steps-ramp); }
+  .rampbar > i::after { content: ""; position: absolute; left: 100%; top: 0; width: 24px; height: 8px;
+                        background: url(ramp-tail.svg) 0 0 / 24px 8px; image-rendering: pixelated; }
+  /* the picture stack: the photo underneath, the ramp canvas on top (empty canvas = photo shows) */
+  .frame { position: relative; overflow: hidden; background: var(--surface); }
+  .frame > img, .frame > canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .frame > canvas { image-rendering: pixelated; }
+  .tag { position: absolute; left: 6px; bottom: 6px; font-family: var(--font-mono); font-stretch: 87.5%; font-size: 10px; line-height: 1.5;
+         background: color-mix(in oklab, var(--bg) 82%, transparent); padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+  .tile { position: relative; aspect-ratio: 4/5; overflow: hidden; border-radius: var(--r-print); background: var(--surface); }
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile.pick { outline: 2px solid var(--text); outline-offset: -2px; }
+  .tile.cut img { opacity: .28; filter: grayscale(1); }
+  .nav a { display: flex; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 6px; color: var(--text-muted); font-size: 13px; font-weight: 500; }
+  .nav a.on { background: var(--raised); color: var(--text); }
+  .glyph { font-family: var(--font-mono); font-size: 12px; width: 16px; text-align: center; color: var(--text-faint); }
+  .sets b { font-weight: 500; color: var(--text-faint); }
+  .sets b.on { color: var(--text); }
+</style>
+</head>
+<body>
+
+<!-- nav -->
+<header class="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur">
+  <nav class="mx-auto flex h-16 max-w-[1200px] items-center gap-10 px-4 md:px-8">
+    <a href="#" aria-label="Sfumato home" class="text-ink"><img src="sfumato-lockup-dark.svg" class="h-4 w-auto" alt="sfumato"></a>
+    <div class="hidden gap-7 text-sm font-medium text-muted md:flex"><a>Product</a><a>Roster</a><a>Pricing</a><a>Changelog</a></div>
+    <div class="ml-auto flex items-center gap-2">
+      <a class="mono hidden px-3 py-2 text-[13px] font-semibold text-muted sm:block">Log in</a>
+      <a class="mono rounded-md bg-accent px-3.5 py-2 text-[13px] font-semibold text-accent-ink">Start a set →</a>
+    </div>
+  </nav>
+</header>
+
+<!-- hero: one model, five sets; each set resolves out of the ramp -->
+<section class="relative overflow-hidden border-b border-line">
+  <div class="mx-auto grid max-w-[1200px] items-center gap-10 px-4 pb-16 pt-12 md:grid-cols-[1.1fr_1fr] md:gap-10 md:px-8 md:pb-24 md:pt-20">
+    <div class="relative z-10">
+      <div class="label mb-8 flex items-center gap-2"><span class="dot live"></span> 3 sets rendering now <span class="ph">placeholder</span></div>
+      <h1 class="display text-[56px] md:text-[88px]"><span class="whitespace-nowrap">Same face.</span><br><span class="whitespace-nowrap">Every set.</span></h1>
+      <p class="mt-7 max-w-[30rem] text-[18px] leading-[1.55] text-muted">Sfumato shoots the AI models you already run: the same face and body, set after set, at the speed of the feed. Built for agencies and operators, not for prompts.</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a class="mono rounded-md bg-accent px-5 py-3 text-[14px] font-semibold text-accent-ink">Start a set →</a>
+        <a class="mono rounded-md border border-line px-5 py-3 text-[14px] font-semibold text-ink">See a roster</a>
+      </div>
+      <div class="mono mt-10 text-[12px] text-faint">photo sets · 6 s clips · exports for OnlyFans, Fanvue, Instagram, TikTok</div>
+    </div>
+    <div>
+      <div class="relative">
+        <div id="hero" class="frame print aspect-[4/5] w-full">
+          <img src="assets/hero-1.jpg" alt="Placeholder for a model: Leonardo da Vinci, La Belle Ferronnière">
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <div class="absolute bottom-4 left-4 right-4 rounded-[10px] border border-line bg-bg/85 p-4 backdrop-blur md:bottom-6 md:left-auto md:right-6 md:w-[300px]">
+          <div class="flex items-center justify-between"><span class="mono text-[13px] font-medium">nora · set <span data-k="set">0396</span></span><span class="label" data-k="look">black ground</span></div>
+          <div class="mt-3 flex items-center gap-3"><div class="rampbar flex-1"><i data-k="bar" style="width:100%"></i></div><span class="term text-muted" data-k="n">24/24</span></div>
+          <div class="mt-1 flex justify-between term text-faint"><span>face lock <span data-k="lock">0.97</span></span><span data-k="t">3m 02s</span></div>
+        </div>
+      </div>
+      <div class="mono mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[10px] text-faint">
+        <span class="sets" aria-hidden="true"><b class="on">0396</b> · <b>0401</b> · <b>0405</b> · <b>0409</b></span>
+        <span data-k="credit">Leonardo da Vinci, La Belle Ferronnière, c. 1495 · placeholder for a model</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- numbers -->
+<section class="border-b border-line">
+  <div class="mx-auto grid max-w-[1200px] grid-cols-2 md:grid-cols-4">
+    <div class="border-r border-line p-6 md:p-8"><div class="display text-[40px]">24</div><div class="label mt-3">photos per set</div></div>
+    <div class="border-line p-6 md:border-r md:p-8"><div class="display text-[40px]">~3<span class="text-faint">m</span></div><div class="label mt-3">per set, 24 photos</div></div>
+    <div class="border-r border-t border-line p-6 md:border-t-0 md:p-8"><div class="display text-[40px]">40</div><div class="label mt-3">models per workspace</div></div>
+    <div class="border-t border-line p-6 md:border-t-0 md:p-8"><div class="display text-[40px]">0.97</div><div class="label mt-3">median face lock</div></div>
+  </div>
+  <div class="mx-auto max-w-[1200px] px-4 pb-4 md:px-8"><span class="ph">every number on this page is a placeholder</span></div>
+</section>
+
+<!-- the workspace: Leonardo's workshop kept one face across many hands; that is the job -->
+<section class="border-b border-line">
+  <div class="mx-auto max-w-[1200px] px-4 py-20 md:px-8 md:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+      <div><div class="label mb-5">The workspace · set 0412</div>
+      <h2 class="display text-[36px] md:text-[56px]">Many hands.<br>One face.</h2></div>
+      <p class="max-w-[27rem] text-[16px] leading-[1.55] text-muted">Leonardo's workshop painted the master's face for forty years: Luini, Boltraffio, Giampietrino, Cesare da Sesto, Marco d'Oggiono. Your roster needs that every week. Pick, cut with a reason, re-shoot, send.</p>
+    </div>
+
+    <div class="mt-12 overflow-hidden rounded-[10px] border border-line bg-bg">
+      <div class="grid lg:grid-cols-[200px_1fr_268px]">
+        <!-- roster -->
+        <aside class="hidden flex-col border-r border-line px-3 py-4 lg:flex">
+          <div class="mono flex items-center justify-between rounded-md border border-line px-3 py-2 text-[12px]"><span>northside agency</span><span class="text-faint">▾</span></div>
+          <nav class="nav mt-4 flex flex-col gap-0.5">
+            <a class="on"><span class="glyph">▦</span>Roster</a>
+            <a><span class="glyph">▤</span>Sets</a>
+            <a><span class="glyph">≡</span>Queue <span class="mono ml-auto flex items-center gap-1.5 text-[11px] text-faint"><span class="dot" style="width:7px;height:7px"></span>3</span></a>
+            <a><span class="glyph">↗</span>Exports</a>
+          </nav>
+          <div class="label mt-6 px-2">Models · 12</div>
+          <div class="mt-2 flex flex-col gap-0.5 text-[13px]">
+            <a class="flex items-center gap-2.5 rounded-md bg-raised px-2 py-1.5"><img src="assets/av-nora.jpg" class="h-6 w-6 rounded-full object-cover" alt=""><span class="font-medium">Nora</span><span class="dot ml-auto" style="width:7px;height:7px"></span></a>
+            <a class="flex items-center gap-2.5 px-2 py-1.5 text-muted"><img src="assets/av-ivy.jpg" class="h-6 w-6 rounded-full object-cover grayscale" alt="">Ivy<span class="dot ml-auto" style="width:7px;height:7px"></span></a>
+            <a class="flex items-center gap-2.5 px-2 py-1.5 text-muted"><img src="assets/av-mara.jpg" class="h-6 w-6 rounded-full object-cover grayscale" alt="">Mara<span class="dot ml-auto" style="width:7px;height:7px"></span></a>
+            <a class="flex items-center gap-2.5 px-2 py-1.5 text-muted"><img src="assets/av-jun.jpg" class="h-6 w-6 rounded-full object-cover grayscale" alt="">Jun<span class="mono ml-auto text-[10px] text-faint">queued</span></a>
+            <a class="flex items-center gap-2.5 px-2 py-1.5 text-muted"><img src="assets/av-elle.jpg" class="h-6 w-6 rounded-full object-cover grayscale" alt="">Elle</a>
+            <a class="flex items-center gap-2.5 px-2 py-1.5 text-faint"><span class="glyph">+</span>New model</a>
+          </div>
+        </aside>
+
+        <!-- the set -->
+        <div class="min-w-0 px-4 py-4 md:px-5">
+          <div class="flex items-center gap-3">
+            <div class="mono min-w-0 truncate text-[12px] text-faint">roster <span class="mx-1">/</span> nora <span class="mx-1">/</span> <span class="text-ink">set 0412</span></div>
+            <span class="mono ml-auto hidden rounded border border-line px-1.5 text-[10px] text-muted sm:inline">identity v3 · locked</span>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4">
+            <div class="mono text-[13px] font-medium">set 0412 · late window</div>
+            <div class="mono flex items-center gap-1.5 text-[11.5px] text-muted"><span class="dot" style="width:7px;height:7px"></span>rendering 9/12 · 2m 41s</div>
+            <div class="mono ml-auto flex gap-1 text-[11px]"><span class="rounded bg-raised px-2 py-1">all 12</span><span class="px-2 py-1 text-faint">picked 5</span><span class="px-2 py-1 text-faint">cut 2</span></div>
+          </div>
+          <div class="mt-4 grid grid-cols-3 gap-1.5 sm:grid-cols-4">
+            <div class="tile pick"><img src="assets/set-01.jpg" alt=""><span class="tag">01 ✓</span></div>
+            <div class="tile"><img src="assets/set-02.jpg" alt=""><span class="tag">02</span></div>
+            <div class="tile pick"><img src="assets/set-03.jpg" alt=""><span class="tag">03 ✓</span></div>
+            <div class="tile pick"><img src="assets/set-04.jpg" alt=""><span class="tag">04 ✓</span></div>
+            <div class="tile"><img src="assets/set-05.jpg" alt=""><span class="tag">05</span></div>
+            <div class="tile cut"><img src="assets/set-06.jpg" alt=""><span class="tag">06 ✕ hands</span></div>
+            <div class="tile pick"><img src="assets/set-07.jpg" alt=""><span class="tag">07 ✓</span></div>
+            <div class="tile pick"><img src="assets/set-08.jpg" alt=""><span class="tag">08 ✓</span></div>
+            <div class="tile cut"><img src="assets/set-09.jpg" alt=""><span class="tag">09 ✕ drift</span></div>
+            <div class="tile"><img src="assets/set-10.jpg" alt=""><span class="tag">10 ▓ 80%</span></div>
+            <div class="tile"><img src="assets/set-11.jpg" alt=""><span class="tag">11 ░ 30%</span></div>
+            <div class="tile"><img src="assets/set-12.jpg" style="opacity:.45" alt=""><span class="tag text-faint">12 queued</span></div>
+          </div>
+        </div>
+
+        <!-- inspector -->
+        <aside class="border-t border-line px-4 py-4 md:px-5 lg:border-l lg:border-t-0">
+          <div class="label">Set 0412</div>
+          <dl class="mono mt-3 grid grid-cols-[80px_1fr] gap-y-2 text-[12px]">
+            <dt class="text-faint">look</dt><dd>late window</dd>
+            <dt class="text-faint">place</dt><dd>north window</dd>
+            <dt class="text-faint">wardrobe</dt><dd>red, blue veil</dd>
+            <dt class="text-faint">frames</dt><dd>4:5 · 9:16 · 1:1</dd>
+            <dt class="text-faint">identity</dt><dd>nora v3 <span class="text-faint">· locked</span></dd>
+          </dl>
+          <div class="mt-5 rounded-[10px] border border-line bg-surface p-3">
+            <div class="flex items-center justify-between"><span class="label">Progress</span><span class="mono text-[11px] text-muted">9 / 12</span></div>
+            <div class="rampbar mt-3"><i style="width:75%"></i></div>
+          </div>
+          <div class="mt-4 flex gap-2">
+            <button class="mono flex-1 rounded-md bg-ink px-3 py-2 text-[12px] font-semibold text-bg">Approve 5</button>
+            <button class="mono flex-1 rounded-md border border-line px-3 py-2 text-[12px] font-semibold">Re-shoot 2</button>
+          </div>
+          <div class="label mt-6">Send to</div>
+          <div class="mt-2 flex flex-col gap-1.5 text-[13px]">
+            <div class="flex items-center gap-2.5"><span class="mono text-[12px]">[x]</span>OnlyFans vault · full set</div>
+            <div class="flex items-center gap-2.5"><span class="mono text-[12px]">[x]</span>Instagram · 4:5 · SFW crop</div>
+            <div class="flex items-center gap-2.5 text-muted"><span class="mono text-[12px]">[ ]</span>TikTok · 9:16 · clip</div>
+          </div>
+          <div class="label mt-6">Log</div>
+          <div class="mono mt-2 flex flex-col gap-1 text-[11px] leading-[1.6] text-faint">
+            <div><span class="text-muted">09:41</span> 09 cut: face drift 0.81</div>
+            <div><span class="text-muted">09:39</span> 06 cut: hands</div>
+            <div><span class="text-muted">09:38</span> set started by lea</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div class="mono mt-3 text-[10px] text-faint">set: Leonardo and his workshop, c. 1478–1525 · 09 is a Botticelli, the drift the check catches · roster: Raphael, Antonello da Messina, Titian, Perugino</div>
+  </div>
+</section>
+
+<!-- how -->
+<section class="border-b border-line">
+  <div class="mx-auto max-w-[1200px] px-4 py-20 md:px-8 md:py-28">
+    <div class="label mb-5">How a set gets made</div>
+    <h2 class="display max-w-[44rem] text-[36px] md:text-[56px]">Cast once. Shoot every week.</h2>
+    <div class="mt-14 grid gap-px overflow-hidden rounded-[10px] border border-line bg-line md:grid-cols-3">
+      <div class="bg-bg p-6">
+        <div class="mono text-[13px] text-faint">01 · cast</div>
+        <div class="frame print mt-5 aspect-[4/5] w-full" style="background:var(--bg)">
+          <img id="cast-img" src="assets/cast-ramp.jpg" alt="La Scapigliata by Leonardo, redrawn only with the ramp characters">
+          <canvas id="cast" aria-hidden="true"></canvas>
+          <span class="tag">nora · identity v3 · locked</span>
+        </div>
+        <h3 class="mt-6 text-[20px] font-semibold">Lock the face</h3>
+        <p class="mt-2 text-[15px] leading-[1.55] text-muted">One reference sheet becomes the model's identity: face, body and hair, locked once and kept in every set.</p>
+      </div>
+      <div class="bg-bg p-6">
+        <div class="mono text-[13px] text-faint">02 · shoot</div>
+        <div class="mt-5 grid aspect-[4/5] grid-cols-2 grid-rows-2 gap-1">
+          <img src="assets/shoot-1.jpg" class="print h-full w-full object-cover" alt=""><img src="assets/shoot-2.jpg" class="print h-full w-full object-cover" alt="">
+          <img src="assets/shoot-3.jpg" class="print h-full w-full object-cover" alt=""><img src="assets/shoot-4.jpg" class="print h-full w-full object-cover" alt="">
+        </div>
+        <h3 class="mt-6 text-[20px] font-semibold">Shoot a set</h3>
+        <p class="mt-2 text-[15px] leading-[1.55] text-muted">Pick a look, a location and a count. 24 photos come back in the model's grade, not 24 strangers.</p>
+      </div>
+      <div class="bg-bg p-6">
+        <div class="mono text-[13px] text-faint">03 · drop</div>
+        <div class="mt-5 flex aspect-[4/5] items-start gap-2">
+          <div class="tile !aspect-[9/16] w-[56%] flex-none"><img src="assets/drop-916.jpg" alt=""><span class="tag">9:16</span></div>
+          <div class="flex flex-1 flex-col gap-2">
+            <div class="tile !aspect-square"><img src="assets/drop-11.jpg" alt=""><span class="tag">1:1</span></div>
+            <div class="tile"><img src="assets/drop-45.jpg" alt=""><span class="tag">4:5</span></div>
+          </div>
+        </div>
+        <h3 class="mt-6 text-[20px] font-semibold">Drop it everywhere</h3>
+        <p class="mt-2 text-[15px] leading-[1.55] text-muted">Crops for 4:5, 9:16 and 1:1, SFW previews for the feed, full sets for the vault, captions drafted per platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- terminal -->
+<section class="border-b border-line bg-surface">
+  <div class="mx-auto grid max-w-[1200px] gap-10 px-4 py-20 md:grid-cols-[1fr_1.3fr] md:px-8 md:py-28">
+    <div>
+      <div class="label mb-5">For the people with 40 models</div>
+      <h2 class="display text-[36px] md:text-[48px]">Your roster runs on a schedule.</h2>
+      <p class="mt-6 max-w-[26rem] text-[16px] leading-[1.55] text-muted">Queue the week for every model in one line. The dashboard and the CLI are the same machine; VAs get the dashboard, you get the terminal.</p>
+    </div>
+    <div class="term overflow-x-auto rounded-[10px] border border-line bg-bg p-5 text-muted md:p-6">
+<pre><span class="text-faint">$</span> <span class="text-ink">sfumato queue</span> --roster main --week 47 --sets 3
+<span class="text-faint">  model        look           set    progress                 </span>
+  nora         late window    0412   <span class="text-ink">████████████████████</span> 24/24 ✓
+  ivy          overcast       0413   <span class="text-ink">████████████</span>▓▒░░░░░░ 15/24
+  mara         tungsten       0414   <span class="text-ink">████</span>▓▒░░░░░░░░░░░░░░  5/24
+  jun          late window    0415   ░░░░░░░░░░░░░░░░░░░░ queued
+<span class="text-faint">  ─────────────────────────────────────────────────────────</span>
+  <span style="color:var(--accent)">●</span> 3 rendering · 1 queued · eta 6m 20s   <span class="text-faint">(placeholder)</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- pricing -->
+<section class="border-b border-line">
+  <div class="mx-auto max-w-[1200px] px-4 py-20 md:px-8 md:py-28">
+    <div class="label mb-5 flex items-center gap-3">Pricing <span class="ph">placeholder prices</span></div>
+    <div class="grid gap-px overflow-hidden rounded-[10px] border border-line bg-line md:grid-cols-3">
+      <div class="bg-bg p-7"><div class="mono text-[14px] font-medium">solo</div><div class="display mt-6 text-[48px]">$49<span class="text-[16px] tracking-normal text-faint">/mo</span></div><p class="mt-4 text-[15px] text-muted">2 models · 40 sets a month · photo only</p></div>
+      <div class="bg-bg p-7"><div class="mono flex items-center gap-2 text-[14px] font-medium">agency <span class="dot"></span></div><div class="display mt-6 text-[48px]">$390<span class="text-[16px] tracking-normal text-faint">/mo</span></div><p class="mt-4 text-[15px] text-muted">20 models · 600 sets · clips · 5 seats · CLI</p></div>
+      <div class="bg-bg p-7"><div class="mono text-[14px] font-medium">studio</div><div class="display mt-6 text-[48px]">Talk</div><p class="mt-4 text-[15px] text-muted">rosters of 40+ · own GPUs · SSO · private looks</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer>
+  <div class="mx-auto max-w-[1200px] px-4 py-20 md:px-8">
+    <h2 class="display text-[40px] md:text-[72px]">The feed never sleeps.<br><span class="text-faint">Neither does your roster.</span></h2>
+    <a class="mono mt-10 inline-block rounded-md bg-accent px-5 py-3 text-[14px] font-semibold text-accent-ink">Start a set →</a>
+    <div class="mt-20 flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-line pt-8">
+      <img src="sfumato-lockup-dark.svg" class="h-4 w-auto" alt="sfumato">
+      <span class="mono text-[12px] text-faint">sfumato.studio <span class="ph">placeholder domain</span></span>
+    </div>
+    <p class="mono mt-6 text-[10.5px] leading-[1.7] text-faint">Placeholders for models: public-domain works via Wikimedia Commons. Leonardo: Belle Ferronnière, Lady with an Ermine, Benois Madonna, Madonna of the Carnation, Ginevra de' Benci, Head of the Virgin, Head of Leda, Head of a Woman, La Scapigliata (as ramp), Virgin of the Rocks, Madonna of the Yarnwinder (school) · Luini: Portrait of a Lady, Madonna in the Rose Garden, Madonna with Sts Catherine and Barbara, Holy Family, Virgin and Child with St John · Marco d'Oggiono: Girl with Cherries (attr.), Virgin and Child (attr.), Marriage of St Catherine · Boltraffio: Girl Crowned with Flowers, Head of a Woman · Cesare da Sesto: Virgin and Child with a Lamb · Giampietrino: Madonna of the Cherries, Madonna with Child, Madonna of the Apple · Botticelli: Young Woman in Profile (workshop) · Raphael: Lady with a Unicorn · Antonello da Messina: Virgin Annunciate · Titian: La Schiavona · Perugino: Mary Magdalene. Full list: assets/CREDITS.md.</p>
+  </div>
+</footer>
+
+<script src="treat.js"></script>
+<script>
+// [Agent] The ramp ░▒▓█ drawn the way the mark is built: a 4 × 4 Bayer cell with 4, 8, 12 or 16 of its dots on.
+// Pictures arrive as the sampler would show them: first as ramp cells (signal), then the photo shows through a thinning
+// dither (smoke). Everything is drawn incrementally, one cell at a time, so a transition costs a few thousand blits.
+function fitCanvas(canvas, cellCss) {
+  const dpr = Math.max(1, Math.round(devicePixelRatio || 1));
+  const r = canvas.getBoundingClientRect();
+  canvas.width = Math.round(r.width * dpr);
+  canvas.height = Math.round(r.height * dpr);
+  const dot = Math.max(1, Math.round(cellCss * dpr / 4));
+  return { ctx: canvas.getContext("2d"), cell: dot * 4, dot, cols: Math.ceil(canvas.width / (dot * 4)), rows: Math.ceil(canvas.height / (dot * 4)) };
+}
+
+// [Agent] Levels 0–4 per cell from the picture's brightness, with an ordered-dither offset so the 5 steps blend instead of banding.
+function levelsOf(img, cols, rows) {
+  try {
+    const c = document.createElement("canvas");
+    c.width = cols; c.height = rows;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    g.drawImage(img, 0, 0, cols, rows);
+    const d = g.getImageData(0, 0, cols, rows).data, out = new Uint8Array(cols * rows);
+    for (let i = 0; i < out.length; i++) {
+      const x = i % cols, y = (i / cols) | 0;
+      const v = Math.min(1, Math.max(0, ((0.2126 * d[i * 4] + 0.7152 * d[i * 4 + 1] + 0.0722 * d[i * 4 + 2]) / 255 - 0.1) / 0.72)) ** 1.25;
+      out[i] = v < 0.05 ? 0 : Math.min(4, Math.floor(v * 4 + BAYER4[(y & 3) * 4 + (x & 3)] / 16));
+    }
+    return out;
+  } catch (e) { return new Uint8Array(cols * rows).fill(2); }   // a tainted canvas (file:// without the flag) still gets the motion
+}
+
+// [Agent] One transition. States per cell: 0 untouched, 1 ramp cell, 2–4 photo through ▓ ▒ ░ of lamp dots, 5 clear.
+// Cover takes 520 ms, then each cell resolves on its own clock in 120 ms steps (signal steps, never a smooth fade).
+function resolve(view, levels, onMid, stopAt) {
+  const { ctx, cell, cols, rows, bone, lamp } = view, n = cols * rows, state = new Uint8Array(n), order = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const x = i % cols, y = (i / cols) | 0;
+    order[i] = 0.55 * BAYER4[(y & 3) * 4 + (x & 3)] / 16 + 0.25 * (Math.imul(i + 1, 2654435761) >>> 0) / 4294967296 + 0.2 * (1 - y / rows);
+  }
+  let t0 = null, mid = false;
+  return new Promise(done => {
+    const tick = now => {
+      if (t0 === null) t0 = now;
+      const t = stopAt ? stopAt : now - t0;
+      for (let i = 0; i < n; i++) {
+        const o = order[i];
+        const s = t < o * 520 ? 0 : t < 700 + o * 900 ? 1 : Math.min(5, 2 + Math.floor((t - 700 - o * 900) / 120));
+        if (s <= state[i]) continue;
+        state[i] = s;
+        const x = (i % cols) * cell, y = ((i / cols) | 0) * cell;
+        if (s === 1) { ctx.fillStyle = LAMP; ctx.fillRect(x, y, cell, cell); ctx.drawImage(bone[levels[i]], x, y); }
+        else { ctx.clearRect(x, y, cell, cell); if (s < 5) ctx.drawImage(lamp[5 - s], x, y); }
+      }
+      if (!mid && t > 700) { mid = true; onMid && onMid(); }
+      !stopAt && t < 700 + 900 + 400 ? requestAnimationFrame(tick) : done();
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+// hero: five sets of one model, rotating
+const SLIDES = [
+  { src: "assets/hero-1.jpg", set: "0396", look: "black ground", n: "24/24", bar: 100, lock: "0.97", t: "3m 02s", credit: "Leonardo da Vinci, La Belle Ferronnière, c. 1495" },
+  { src: "assets/hero-2.jpg", set: "0401", look: "north light", n: "24/24", bar: 100, lock: "0.96", t: "2m 55s", credit: "Leonardo da Vinci, Lady with an Ermine, c. 1490" },
+  { src: "assets/hero-6.jpg", set: "0405", look: "late window", n: "21/24", bar: 88, lock: "0.97", t: "2m 48s", credit: "Leonardo da Vinci, Mona Lisa, c. 1503–06" },
+  { src: "assets/hero-7.jpg", set: "0409", look: "juniper", n: "18/24", bar: 75, lock: "0.98", t: "2m 41s", credit: "Leonardo da Vinci, Ginevra de' Benci, c. 1474–78" },
+];
+
+(async () => {
+  const hero = document.getElementById("hero"), img = hero.querySelector("img"), canvas = hero.querySelector("canvas");
+  const keys = Object.fromEntries([...document.querySelectorAll("[data-k]")].map(e => [e.dataset.k, e]));
+  const marks = [...document.querySelectorAll(".sets b")];
+  const show = k => {
+    const s = SLIDES[k];
+    keys.set.textContent = s.set; keys.look.textContent = s.look; keys.n.textContent = s.n; keys.lock.textContent = s.lock;
+    keys.t.textContent = s.t; keys.bar.style.width = s.bar + "%"; keys.credit.textContent = s.credit + " · placeholder for a model";
+    marks.forEach((m, i) => m.classList.toggle("on", i === k));
+    img.alt = "Placeholder for a model: " + s.credit;
+  };
+  // [Agent] Raw pictures only feed the coarse ramp levels; what the page shows is always the treated version.
+  const box = hero.getBoundingClientRect();
+  const shown = await Promise.all(SLIDES.map(s => treated(s.src, box.width, box.height, ASCII ? 9 : 4).catch(() => null)));
+  if (shown[0]) img.src = shown[0].src;
+  if (reduce) return;   // static fallback: the first set, treated, no rotation
+  const pics = SLIDES.map(s => Object.assign(new Image(), { src: s.src }));
+  await Promise.all([...pics, ...shown.filter(Boolean)].map(p => p.decode().catch(() => {})));
+  const view = fitCanvas(canvas, 8);
+  view.bone = patterns(view.dot, BONE); view.lamp = patterns(view.dot, LAMP);
+  // [Agent] ?at=<ms> freezes the first transition at that moment, so a screenshot can show a set mid-resolve.
+  const at = +new URLSearchParams(location.search).get("at");
+  let k = 0, visible = true, started = false;
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(hero);
+  for (;;) {
+    // [Agent] The first set holds longer (7 s): it is what people read the headline next to.
+    if (!at) await new Promise(r => setTimeout(r, started ? 5200 : 7000));
+    started = true;
+    if (!visible || document.hidden) continue;
+    const next = (k + 1) % SLIDES.length;
+    // [Agent] Freeze the current picture on the canvas, swap the photo underneath, then resolve the new one over it.
+    view.ctx.drawImage(shown[k] || pics[k], 0, 0, canvas.width, canvas.height);
+    img.src = (shown[next] || pics[next]).src;
+    await img.decode().catch(() => {});
+    await resolve(view, levelsOf(pics[next], view.cols, view.rows), () => show(next), at);
+    if (at) return;
+    k = next;
+  }
+})();
+
+// cast: La Scapigliata exists on this page only as ramp levels (0–4 per cell); the painting itself is never sent.
+const CAST = { cols: 72, rows: 90, levels: "000000000101101111112111111221122121111111111111101011010010101010000000000000101011110111222221212122122111221111121111101011011001101101010000000000101110101111121212122221122221221111112111111111111101010110000000000001010101100111222211212223222221111111122122111111120101101000000000000000100101000101011211111222222211111121111221111110111010101000101000000101011010000111231212222212221111101111101212111010111011000000100100000000101011101122222222222111110121222111111211111101111010100011010100000100010010000212223222222211101221112211111111111111111101001011110110000000100101001122232233222222122112213222221121111110111100000011100100010100010100011012232323322222221112222212222211210100111010100111001010000000001001001112232333322232332212211221112211110010111010101000010100001010001011001111122322221212222212222111110221011101101010101010010100000001000010001122222133332222222232221212110111110111110111011011110010010101001011102212222433333222222212222322221011111120110111010100100101010110101010111322233443333332312112223212211112111111110110101001001000001010001001122333334434343333221222222322211110111110111111010000000001101101101011223333334433434332322111212322212121101100010111100000000100011011110112234334434443334333222211223232312121110110101010011010001001011121112111343444443444333332322221222222222221211111111121111001000111101111110112434444444443343343333121122222222122122111111211110100001001110101111112444344444444434444322211111121222211112011111101010100000000011111221123343444444443444433222111010112121222111111111101000100010010101111121222344343343434343323222110100001112212211110111000100000011001011010111112434344434443333123222210000000101121111101111000001010011010101101112122343443343434321222222211010110111022122021010000101101011111111111012211334343434333221121232221000111111021111110100100000001011110011112122221233333433333211111223321001121112112111001010101011101011111101111112222223433334332211011244210000112211212101111111001111111021111111111111121124333333332210101331000010011221212110011110010110110010111111111011221123333332323211011100011101222222121111001112111211111001111010100111011013231122233221011111111223222222111121101111011111111110011111011111111013221100233321011233334434332212111111121010101111110111011111111121111102211111123321112344443433332211211221211111110111111111111111011121110100111232112431111344444443332212111112122121121111211211101111111111111010012233101432111334444433232211111111121212221111111101101111111121111100001332001343111223444333222211110111111212122111111111101111121111211011011110000243211122333333222111111011111121112211011111111111111111211111111000000144211111233322321111111111211111212200101111111101111111110101011023111334211111123222211211101011111111111110100110000111111121211111211104443434321110112322221111111011211100100121111111101101012111110111221102444433332111111322211011011111121211111011111111111111111111211122222110244332433112100232211001101111121211111100111101111111121221111022222200034332443111000122111011111111111110012110111110101111111112211111222211012322343100000112100000111011112101111111110110110001111122111111122211101232243000000111000011111111112111111111111111011101111121211221111221100021121011101100001111101011111111111011111101111011112121111122212122000001112343232000011111111101111101011011111011010101111122121212212222211000112333321000001011101011111011111001111011011011111110111121212212110110011211000010001111111010110011111001101110110101111111111222122222121011000100112100001222110111000001111001101101101010001111111111121211111111110001110000123222111001000011111011111110111011111111211200121121111101111000011013333322110101000001011001111100100111111211221210012121112111211110001234343332110000000011101000000010010000111111111110011111111221221110000133333221100000000001010110011010010011110112122221001110112121111001000013322221000000000001101000001010001000111111112122001110111111112110001001211100000000000101010000000100000011011011112222100120112121211110101010000000000000000101111011010001001000111100112122121210011121111011110111111000000000000101110100100010100001011110011111111111001111110110111211112110000000001010101010100010000001111121002222122112100111011111112112212211010000100101001001001000100000011111012122111212111101111111121222221221100100101010101010010000000001001011111111111010111211111112222222222222111110110110110001000001000000101010211121100111122211112112222323222222111111011111011111111010000000000101111121101112221211121122222222323222211111111110110010001000100001010111111121012112222121222222222223222323221011010101011011000000000000100111111111121221221222222222233323223232222111011101101111100001000000000001111011111112111121212222222222222222212111001111111101101100100000000010010011111212122212222222222222222222222211000111110101010010000000000010110112112112222122212211222222222222121111010101101010101001000000000001001111212221122121222121121222211211122111111111011001001000010000000000001012111211112112121212112212122112121111011111101111110101000000000010001111212211112111212121212212112111122110101100110001010100000000001000010111111111112122222222222121212121112211110011011101000001000000000000101111112121102221221222121211212111112111101101111101010100000000000000000111111111112212222122222121112111112121101111101010100000000000000000010111010112121111212212112112111111121111010010010101001000000000000001000111011111111011211121212221211111112111101011010010000010000000000000000001010111111112112111111212111101111111101010101000100000000000000000000100100011111112111122212122221111111110101101010100000000000000000000000001000100101110111111111111111111111111110110100001000000000000000000000000111010100011111111111111111111111110010100010000000000000000000000000010000100011011111011111011111101111010101010000000000000000000000000000000101000001101010110101011100101010101010000100100000000000000000000000000000000100110100010010101001010101010000100000000000000000000000000000000000000001001011101101010101000010000010000000000000000000000000000000000000000000010010000010100100101010100000000000000000000000000000000000000000000010000001001000010000000000001000010000000000000000000000000000000000000000000100000010000000001000000000000000000000000000000000000000000000000000000000001000000000100000000000000000000000000000000000000000000000000000000000000000100100000000000000000000000000000000" };   /*CAST*/
+(() => {
+  const canvas = document.getElementById("cast");
+  if (!CAST.cols) return;
+  const draw = () => {
+    const dpr = Math.max(1, Math.round(devicePixelRatio || 1)), r = canvas.getBoundingClientRect();
+    const dot = Math.max(1, Math.floor(r.width * dpr / (CAST.cols * 4)));
+    canvas.width = CAST.cols * dot * 4; canvas.height = CAST.rows * dot * 4;
+    const g = canvas.getContext("2d"), pat = patterns(dot, BONE);
+    g.fillStyle = LAMP; g.fillRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < CAST.levels.length; i++) {
+      const l = +CAST.levels[i];
+      if (!l) continue;
+      const x = (i % CAST.cols) * dot * 4, y = ((i / CAST.cols) | 0) * dot * 4;
+      if (ASCII) { g.fillStyle = BONE; g.font = `500 ${dot * 4.2}px "Martian Mono", monospace`; g.fillText(" .:+#"[l], x, y + dot * 3.4); }
+      else g.drawImage(pat[l], x, y);
+    }
+  };
+  draw();
+  addEventListener("resize", draw);
+})();
+</script>
+</body>
+</html>

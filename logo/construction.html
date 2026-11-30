@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset=utf-8><link rel=stylesheet href="../tokens.css"><link rel=stylesheet href="../site/fonts.css"><style>
+body{margin:0;width:1600px;height:760px;background:var(--bg);color:var(--text);font-family:var(--font-sans);display:grid;grid-template-columns:640px 1fr}
+.m{font-family:var(--font-mono);font-stretch:87.5%}.lab{font:500 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint)}
+.grid{position:relative;width:448px;height:448px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;outline:1px solid var(--line)}
+</style></head><body>
+<div style="padding:56px;border-right:1px solid var(--line)"><div class=lab>Mark · 16 × 16 grid · 4 × 4 Bayer</div>
+<div style="position:relative;margin-top:40px;width:448px"><div class=grid></div><img src="final/sfumato-mark-dark.svg" style="position:absolute;inset:0;width:448px;height:448px;opacity:.92">
+<div class=m style="display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;font-size:13px;color:var(--text-muted);text-align:center"><span>░ 25%</span><span>▒ 50%</span><span>▓ 75%</span><span>█ 100%</span></div></div>
+<div class=m style="font-size:12px;line-height:1.7;color:var(--text-faint);margin-top:28px;width:448px">Every column ends on row 15: the mark stands on the baseline. The ragged edge is top and left, where the smoke leaves.</div></div>
+<div style="padding:56px"><div class=lab>Lockup</div>
+<div style="position:relative;margin-top:120px;height:128px">
+ <div style="position:absolute;left:0;right:40px;top:0;border-top:1px dashed var(--accent)"></div>
+ <div style="position:absolute;left:0;right:40px;top:128px;border-top:1px dashed var(--accent)"></div>
+ <img src="final/sfumato-lockup-dark.svg" style="position:absolute;left:0;top:-4px;height:136px">
+ <div class=m style="position:absolute;right:40px;top:-26px;font-size:12px;color:var(--accent-text)">ascender of f = top of mark</div>
+ <div class=m style="position:absolute;right:40px;top:138px;font-size:12px;color:var(--accent-text)">baseline = bottom of mark</div>
+ <div style="position:absolute;left:128px;top:150px;width:54px;height:8px;border:1px solid var(--text-muted);border-top:0"></div>
+ <div class=m style="position:absolute;left:128px;top:166px;font-size:12px;color:var(--text-muted)">gap 0.42 × mark</div>
+</div>
+<div class=m style="font-size:13px;line-height:1.8;color:var(--text-muted);margin-top:110px;max-width:780px">Wordmark: Martian Mono 500, wdth 87.5, tracked −22 units, outlined to paths (no font needed).<br>Clear space: one mark on every side. Minimum: lockup 16 px tall; mark alone 16 px.<br>Below 96 px the mark is used only at multiples of 16 px (16, 32, 48, 64) so every dither cell is a whole pixel.<br>Colours: bone on lamp, lamp on bone. Never cinnabar, never a gradient, never on a photo without a lamp plate.</div>
+</div></body></html>

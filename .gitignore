@@ -1,0 +1,6 @@
+.review-cache/
+__pycache__/
+old/
+feedback.json
+*.log
+.DS_Store

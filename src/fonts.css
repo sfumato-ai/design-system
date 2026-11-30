@@ -1,0 +1,10 @@
+@font-face { font-family: "Martian Mono"; src: url("../fonts/MartianMono.ttf") format("truetype"); font-weight: 100 800; font-stretch: 75% 112.5%; }
+@font-face { font-family: "Hanken Grotesk"; src: url("../fonts/HankenGrotesk.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/SchibstedGrotesk.ttf") format("truetype"); font-weight: 400 900; }
+@font-face { font-family: "Instrument Sans"; src: url("../fonts/InstrumentSans.ttf") format("truetype"); font-weight: 400 700; font-stretch: 75% 100%; }
+@font-face { font-family: "Azeret Mono"; src: url("../fonts/AzeretMono.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "Doto"; src: url("../fonts/Doto.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "Onest"; src: url("../fonts/Onest.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "Host Grotesk"; src: url("../fonts/HostGrotesk.ttf") format("truetype"); font-weight: 300 800; }
+@font-face { font-family: "DM Mono"; src: url("../fonts/DMMono-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "DM Mono"; src: url("../fonts/DMMono-Medium.ttf") format("truetype"); font-weight: 500; }
